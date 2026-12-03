@@ -30,18 +30,66 @@ const quadrantInfo = {
 const meanDensity = 2016.95;
 const meanStudents = 1680.58;
 const formatNumber = value => Number(value).toLocaleString('id-ID');
+let pendingMapFocusName = '';
+let mapIframeLoaded = false;
 
  document.addEventListener('DOMContentLoaded', () => {
     initSummaryStats();
     initCharts();
     initTable(dataKecamatan);
+    initTableInteractions();
+    initQuadrantChips();
     initSearchFilter();
     initScrollSpy();
     initInteractiveFeedback();
+    initMapBridge();
 });
 
+function initMapBridge() {
+    const mapFrame = document.querySelector('.map-frame-holder iframe');
+    if (!mapFrame) return;
+
+    mapFrame.addEventListener('load', () => {
+        mapIframeLoaded = true;
+        if (pendingMapFocusName) {
+            mapFrame.contentWindow?.postMessage({ type: 'focus-kecamatan', name: pendingMapFocusName }, '*');
+            pendingMapFocusName = '';
+        }
+    });
+
+    window.addEventListener('message', event => {
+        if (event.data?.type === 'map-ready') {
+            mapIframeLoaded = true;
+            if (pendingMapFocusName) {
+                mapFrame.contentWindow?.postMessage({ type: 'focus-kecamatan', name: pendingMapFocusName }, '*');
+                pendingMapFocusName = '';
+            }
+        }
+    });
+}
+
+function focusKecamatanOnMap(name) {
+    if (!name) return;
+    const mapSection = document.getElementById('peta');
+    const mapFrame = document.querySelector('.map-frame-holder iframe');
+    if (mapSection) mapSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!mapFrame || !mapFrame.contentWindow) return;
+
+    pendingMapFocusName = name;
+    mapFrame.contentWindow.postMessage({ type: 'focus-kecamatan', name }, '*');
+    if (mapIframeLoaded) pendingMapFocusName = '';
+}
+
+function initQuadrantChips() {
+    document.querySelectorAll('.quadrant-chip[data-kecamatan]').forEach(chip => {
+        chip.addEventListener('click', () => {
+            focusKecamatanOnMap(chip.dataset.kecamatan);
+        });
+    });
+}
+
 function initInteractiveFeedback() {
-    const interactiveElements = document.querySelectorAll('.btn, .btn-nav-action, .nav-link, .map-fullscreen-link, .stat-card, .academic-item, .analysis-summary-card, .chart-card, .dev-card');
+    const interactiveElements = document.querySelectorAll('.btn, .btn-nav-action, .nav-link, .map-fullscreen-link, .btn-table-export, .footer-dev-link, .quadrant-chip, .stat-card, .academic-item, .analysis-summary-card, .chart-card, .scope-pill, .quadrant-detail-card, .finding-card');
 
     interactiveElements.forEach(element => {
         if (!element.matches('a, button') && !element.hasAttribute('tabindex')) {
@@ -120,6 +168,18 @@ function initCharts() {
             type: 'scatter', data: { datasets: dataSets },
             options: {
                 responsive: true, maintainAspectRatio: false,
+                onHover: (event, elements) => {
+                    const target = event.native?.target;
+                    if (!target) return;
+                    const point = elements[0] && dataSets[elements[0].datasetIndex]?.data[elements[0].index];
+                    target.style.cursor = point?.nama ? 'pointer' : 'default';
+                },
+                onClick: (_event, elements) => {
+                    const active = elements[0];
+                    if (!active) return;
+                    const point = dataSets[active.datasetIndex]?.data[active.index];
+                    if (point?.nama) focusKecamatanOnMap(point.nama);
+                },
                 plugins: {
                     legend: { labels: { color: '#e2e8f0', filter: item => !item.text.startsWith('Rata-rata') } },
                     tooltip: { callbacks: { title: items => items[0].raw.nama || items[0].dataset.label, label: context => context.raw.nama ? [`Kepadatan: ${formatNumber(context.raw.x)} jiwa/km²`, `Murid SMP: ${formatNumber(context.raw.y)}`] : context.dataset.label } }
@@ -152,14 +212,38 @@ function initTable(data) {
     }
     tbody.innerHTML = data.map((item, index) => {
         const quadrant = quadrantInfo[item.kuadran];
-        return `<tr>
+        return `<tr class="table-row-interactive" data-kecamatan="${item.nama}" tabindex="0" aria-label="Fokuskan Kecamatan ${item.nama} di peta">
             <td class="table-number">${index + 1}</td>
-            <td class="table-name">${item.nama}</td>
+            <td class="table-name">${item.nama}<span class="table-name-hint" aria-hidden="true"><i class="fa-solid fa-location-crosshairs"></i></span></td>
             <td>${formatNumber(item.kepadatan)}</td>
             <td>${formatNumber(item.murid)}</td>
             <td><span class="quadrant-badge ${quadrant.className}">${quadrant.label}</span></td>
         </tr>`;
     }).join('');
+}
+
+function initTableInteractions() {
+    const tbody = document.getElementById('table-body');
+    if (!tbody) return;
+
+    const triggerRowFocus = row => {
+        if (!row) return;
+        row.classList.add('is-clicked');
+        window.setTimeout(() => row.classList.remove('is-clicked'), 220);
+        focusKecamatanOnMap(row.dataset.kecamatan);
+    };
+
+    tbody.addEventListener('click', event => {
+        triggerRowFocus(event.target.closest('tr[data-kecamatan]'));
+    });
+
+    tbody.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const row = event.target.closest('tr[data-kecamatan]');
+        if (!row) return;
+        event.preventDefault();
+        triggerRowFocus(row);
+    });
 }
 
 function initSearchFilter() {

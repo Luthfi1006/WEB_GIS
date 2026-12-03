@@ -29,8 +29,7 @@
                 <a href="#peta" class="nav-link"><i class="fa-solid fa-map-location-dot"></i> Peta</a>
                 <a href="#dashboard" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
                 <a href="#tabel" class="nav-link"><i class="fa-solid fa-table-list"></i> Data</a>
-                <div class="nav-divider"></div>
-                <a href="#pengembang" class="nav-link"><i class="fa-solid fa-id-badge"></i> Pengembang</a>
+                <a href="#temuan" class="nav-link"><i class="fa-solid fa-file-lines"></i> Temuan</a>
             </div>
         </nav>
     </div>
@@ -139,19 +138,73 @@
                 </div>
             </div>
 
-            <figure class="flowchart-card">
-                <figcaption class="flowchart-caption">
+            <div class="scope-strip" aria-label="Ringkasan ruang lingkup dan statistik deskriptif">
+                <article class="scope-pill">
+                    <span class="scope-pill-title"><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i> Rentang Kepadatan (X)</span>
+                    <strong>185 – 5.095 jiwa/km²</strong>
+                    <span>Median 1.651,00 · SD 1.681,18 · Rata-rata 2.016,95</span>
+                </article>
+                <article class="scope-pill">
+                    <span class="scope-pill-title"><i class="fa-solid fa-school" aria-hidden="true"></i> Rentang Murid SMP (Y)</span>
+                    <strong>381 – 3.535 murid</strong>
+                    <span>Median 1.427,00 · SD 963,95 · Rata-rata 1.680,58</span>
+                </article>
+                <article class="scope-pill">
+                    <span class="scope-pill-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Batasan Data Penelitian</span>
+                    <strong>SMP Kemendikbudristek (31.931)</strong>
+                    <span>24.792 negeri & 7.139 swasta · MTs Kemenag di tabel terpisah</span>
+                </article>
+            </div>
+
+            <div class="flowchart-card">
+                <div class="flowchart-caption">
                     <span class="card-title-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
                     <span>
-                        <strong>Diagram Alir Penelitian</strong>
-                        <small>Urutan pengolahan data dan analisis spasial</small>
+                        <strong>Alur Penelitian</strong>
+                        <small>Lima tahapan sistematis berdasarkan prosedur penelitian</small>
                     </span>
-                </figcaption>
-                <a class="flowchart-image-link" href="images/diagram_alir.png" target="_blank" rel="noopener noreferrer" aria-label="Buka diagram alir penelitian ukuran penuh">
-                    <img src="images/diagram_alir.png" alt="Diagram alir penelitian mulai dari pengumpulan data, pengolahan di QGIS, analisis korelasi dan kuadran, hingga visualisasi WebGIS" loading="lazy">
-                </a>
-                <p class="flowchart-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> Klik diagram untuk melihat ukuran penuh.</p>
-            </figure>
+                </div>
+                <ol class="research-flow" aria-label="Tahapan penelitian">
+                    <li class="flow-node flow-terminal"><span class="flow-terminal-dot" aria-hidden="true"></span><strong>Mulai</strong></li>
+                    <li class="flow-connector" aria-hidden="true"></li>
+                    <li class="flow-node">
+                        <span class="flow-step-number">01</span>
+                        <div><strong>Penghimpunan Data Spasial & BPS (2024)</strong><p>Menggabungkan batas administrasi 19 kecamatan dengan data kepadatan penduduk dan jumlah murid SMP.</p></div>
+                    </li>
+                    <li class="flow-connector" aria-hidden="true"></li>
+                    <li class="flow-node">
+                        <span class="flow-step-number">02</span>
+                        <div><strong>Penyeragaman WADMKC & Table Join di QGIS 2.18.18</strong><p>Validasi kesesuaian nama kecamatan pada field <span class="mono">WADMKC</span> lalu penggabungan atribut bebas nilai kosong (null).</p></div>
+                    </li>
+                    <li class="flow-connector" aria-hidden="true"></li>
+                    <li class="flow-parallel-group">
+                        <div class="flow-parallel-label"><span aria-hidden="true">↙</span> Analisis paralel pada dua jalur <span aria-hidden="true">↘</span></div>
+                        <div class="flow-branches" aria-label="Analisis paralel">
+                            <article class="flow-branch-card">
+                                <span class="flow-branch-icon" aria-hidden="true">▥</span>
+                                <div><strong>Pemetaan Natural Breaks (5 Kelas)</strong><p>Simbologi Graduated untuk meminimalkan varians dalam kelas dan memaksimalkan varians antarkelas.</p></div>
+                            </article>
+                            <article class="flow-branch-card">
+                                <span class="flow-branch-icon" aria-hidden="true">∑</span>
+                                <div><strong>Uji Korelasi & Klasifikasi Kuadran</strong><p>Korelasi Pearson (α = 0,05), rank Spearman, serta pengelompokan kuadran berbasis X̄ dan Ȳ.</p></div>
+                            </article>
+                        </div>
+                        <div class="flow-merge-label">Hasil kedua jalur diintegrasikan</div>
+                    </li>
+                    <li class="flow-connector" aria-hidden="true"></li>
+                    <li class="flow-node">
+                        <span class="flow-step-number">03</span>
+                        <div><strong>Kalkulasi Kuadran & Interpretasi Terpadu</strong><p>Eksekusi <span class="mono">CASE WHEN</span> pada Field Calculator QGIS (Categorized) dan penelaahan wilayah selaras maupun anomali.</p></div>
+                    </li>
+                    <li class="flow-connector" aria-hidden="true"></li>
+                    <li class="flow-node">
+                        <span class="flow-step-number">04</span>
+                        <div><strong>Kesimpulan & Rekomendasi Skrining Awal</strong><p>Penyusunan rekomendasi objektif perencanaan pendidikan tanpa klaim hubungan sebab-akibat.</p></div>
+                    </li>
+                    <li class="flow-connector" aria-hidden="true"></li>
+                    <li class="flow-node flow-terminal"><span class="flow-terminal-dot" aria-hidden="true"></span><strong>Selesai</strong></li>
+                </ol>
+            </div>
         </section>
 
         <!-- ===== PETA TEMATIK INTERAKTIF ===== -->
@@ -221,7 +274,7 @@
                 <div class="chart-card">
                     <div class="chart-header">
                         <h4><i class="fa-solid fa-braille"></i> Diagram Pencar Analisis Kuadran</h4>
-                        <span>Pearson r = 0,4351</span>
+                        <span>Klik titik untuk fokus di peta</span>
                     </div>
                     <div class="chart-canvas-box"><canvas id="scatterChart"></canvas></div>
                 </div>
@@ -239,6 +292,79 @@
                     </div>
                     <div class="chart-canvas-box"><canvas id="barChart"></canvas></div>
                 </div>
+            </div>
+
+            <div class="insight-callout">
+                <div class="insight-callout-icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></div>
+                <div>
+                    <h4>Mengapa Spearman Signifikan (ρ = 0,6789) namun Pearson Belum Signifikan (p = 0,0626)?</h4>
+                    <p>Sebanyak <strong>13 dari 19 kecamatan (68,42%)</strong> memiliki pola peringkat yang selaras pada Kuadran I dan Kuadran III, sehingga asosiasi monotonik antarperingkat tergolong kuat. Namun, <strong>6 kecamatan anomali (31,58%)</strong> pada Kuadran II dan Kuadran IV menyimpang cukup jauh dari garis tren linear—terutama Buaran (5.095 jiwa/km²; 1.169 murid) dan Kajen (1.056 jiwa/km²; 3.152 murid)—yang menjelaskan mengapa koefisien determinasi linear hanya <span class="mono">r² = 18,93%</span>.</p>
+                </div>
+            </div>
+
+            <div class="quadrant-cards-grid" aria-label="Ringkasan pengelompokan empat kuadran">
+                <article class="quadrant-detail-card q-card-i">
+                    <div class="quadrant-detail-head">
+                        <span class="quadrant-badge quadrant-i">Kuadran I · Tinggi–Tinggi</span>
+                        <strong>5 Kec. (26,32%)</strong>
+                    </div>
+                    <p class="quadrant-formula mono">X &gt; 2.016,95 &amp; Y &gt; 1.680,58</p>
+                    <p class="quadrant-desc">Kepadatan tinggi diikuti jumlah murid SMP tinggi; perlu pemantauan kecukupan daya tampung sekolah.</p>
+                    <div class="quadrant-chip-list">
+                        <button type="button" class="quadrant-chip" data-kecamatan="Kedungwuni">Kedungwuni</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Sragi">Sragi</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Wonopringgo">Wonopringgo</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Wiradesa">Wiradesa</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Wonokerto">Wonokerto</button>
+                    </div>
+                </article>
+
+                <article class="quadrant-detail-card q-card-ii">
+                    <div class="quadrant-detail-head">
+                        <span class="quadrant-badge quadrant-ii">Kuadran II · Tinggi–Rendah</span>
+                        <strong>3 Kec. (15,79%)</strong>
+                    </div>
+                    <p class="quadrant-formula mono">X &gt; 2.016,95 &amp; Y ≤ 1.680,58</p>
+                    <p class="quadrant-desc">Kepadatan tinggi namun murid SMP rendah; berpotensi dipengaruhi pilihan MTs/pesantren &amp; arus siswa ke Kota Pekalongan.</p>
+                    <div class="quadrant-chip-list">
+                        <button type="button" class="quadrant-chip" data-kecamatan="Buaran">Buaran</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Tirto">Tirto</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Karangdadap">Karangdadap</button>
+                    </div>
+                </article>
+
+                <article class="quadrant-detail-card q-card-iii">
+                    <div class="quadrant-detail-head">
+                        <span class="quadrant-badge quadrant-iii">Kuadran III · Rendah–Rendah</span>
+                        <strong>8 Kec. (42,11%)</strong>
+                    </div>
+                    <p class="quadrant-formula mono">X ≤ 2.016,95 &amp; Y ≤ 1.680,58</p>
+                    <p class="quadrant-desc">Kepadatan dan jumlah murid sama-sama rendah, didominasi wilayah perbukitan selatan dan pesisir barat.</p>
+                    <div class="quadrant-chip-list">
+                        <button type="button" class="quadrant-chip" data-kecamatan="Kandangserang">Kandangserang</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Paninggaran">Paninggaran</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Lebakbarang">Lebakbarang</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Petungkriyono">Petungkriyono</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Talun">Talun</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Doro">Doro</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Karanganyar">Karanganyar</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Siwalan">Siwalan</button>
+                    </div>
+                </article>
+
+                <article class="quadrant-detail-card q-card-iv">
+                    <div class="quadrant-detail-head">
+                        <span class="quadrant-badge quadrant-iv">Kuadran IV · Rendah–Tinggi</span>
+                        <strong>3 Kec. (15,79%)</strong>
+                    </div>
+                    <p class="quadrant-formula mono">X ≤ 2.016,95 &amp; Y &gt; 1.680,58</p>
+                    <p class="quadrant-desc">Kepadatan relatif rendah akibat luas wilayah besar, namun murid SMP tinggi—termasuk Kajen sebagai pusat layanan pendidikan.</p>
+                    <div class="quadrant-chip-list">
+                        <button type="button" class="quadrant-chip" data-kecamatan="Kajen">Kajen</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Bojong">Bojong</button>
+                        <button type="button" class="quadrant-chip" data-kecamatan="Kesesi">Kesesi</button>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -260,19 +386,24 @@
                     <div style="font-size: 0.88rem; color: var(--text-secondary);">
                         <i class="fa-solid fa-database" style="color:var(--primary-light);"></i> Data BPS Kabupaten Pekalongan 2024
                     </div>
-                    <div class="table-filter-group">
-                        <label class="visually-hidden" for="quadrantFilter">Filter kategori kuadran</label>
-                        <select id="quadrantFilter">
-                            <option value="">Semua kuadran</option>
-                            <option value="I">Kuadran I · Tinggi–Tinggi</option>
-                            <option value="II">Kuadran II · Tinggi–Rendah</option>
-                            <option value="III">Kuadran III · Rendah–Rendah</option>
-                            <option value="IV">Kuadran IV · Rendah–Tinggi</option>
-                        </select>
-                    </div>
-                    <div class="search-input-box">
-                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                        <input type="search" id="tableSearch" placeholder="Cari nama kecamatan..." aria-label="Cari nama kecamatan">
+                    <div class="table-controls">
+                        <div class="table-filter-group">
+                            <label class="visually-hidden" for="quadrantFilter">Filter kategori kuadran</label>
+                            <select id="quadrantFilter">
+                                <option value="">Semua kuadran</option>
+                                <option value="I">Kuadran I · Tinggi–Tinggi</option>
+                                <option value="II">Kuadran II · Tinggi–Rendah</option>
+                                <option value="III">Kuadran III · Rendah–Rendah</option>
+                                <option value="IV">Kuadran IV · Rendah–Tinggi</option>
+                            </select>
+                        </div>
+                        <div class="search-input-box">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="search" id="tableSearch" placeholder="Cari nama kecamatan..." aria-label="Cari nama kecamatan">
+                        </div>
+                        <a class="btn-table-export" href="data/data_penelitian.csv" download="data_penelitian_pekalongan_2024.csv">
+                            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Unduh CSV
+                        </a>
                     </div>
                 </div>
                 <div class="table-wrapper">
@@ -289,89 +420,106 @@
                         <tbody id="table-body"></tbody>
                     </table>
                 </div>
+                <p class="table-scope-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Klik salah satu baris kecamatan untuk langsung menyorot wilayahnya di peta. Data murid (31.931) mencakup SMP negeri (24.792) dan swasta (7.139); data MTs berada pada tabel terpisah.</p>
             </div>
         </section>
 
-        <!-- ===== PROFIL PENGEMBANG ===== -->
-        <section id="pengembang" class="section-wrapper">
+        <!-- ===== PEMBAHASAN & KESIMPULAN ===== -->
+        <section id="temuan" class="section-wrapper">
             <div class="section-header">
                 <div>
                     <div class="section-tag-group">
                         <span class="section-number">05</span>
-                        <span class="section-category">Author & Developer</span>
+                        <span class="section-category">Sintesis Penelitian</span>
                     </div>
-                    <h3 class="section-title"><i class="fa-solid fa-id-badge"></i> Profil Pengembang</h3>
-                    <p class="section-desc">Pengembang dan penyusun platform analisis geospasial.</p>
+                    <h3 class="section-title"><i class="fa-solid fa-file-lines"></i> Pembahasan, Kesimpulan &amp; Referensi</h3>
+                    <p class="section-desc">Intisari temuan spasial, interpretasi wilayah anomali, batasan analisis, serta rekomendasi tindak lanjut penelitian.</p>
                 </div>
             </div>
 
-            <div class="dev-profile-container">
-                <div class="dev-layout">
-                    <div class="dev-avatar-column">
-                        <div class="dev-avatar-box">
-                            <img src="images/Photo_profil.jpeg" alt="Foto profil Muhamad Luthfi Abdullah" class="dev-avatar-img">
-                            <div class="dev-badge-status"><i class="fa-solid fa-bolt"></i></div>
-                        </div>
-                        <h4>Muhamad Luthfi Abdullah</h4>
-                        <p>Informatika · NPM 24670109</p>
+            <div class="findings-grid">
+                <article class="card finding-card">
+                    <div class="card-title-box">
+                        <div class="card-title-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                        <h4>Pembahasan Wilayah Anomali</h4>
                     </div>
-
-                    <div class="dev-info-column">
-                        <h5><i class="fa-solid fa-user-pen" style="margin-right:6px;"></i> Tentang Pengembang</h5>
-                        <p class="dev-bio">
-                            Mahasiswa Program Studi Informatika di <strong style="color:#ffffff;">Universitas PGRI Semarang</strong> yang memiliki ketertarikan mendalam dalam bidang Sistem Informasi Geografis (SIG), analisis spasial kuantitatif, kartografi tematik, serta pengembangan platform WebGIS interaktif modern.
-                        </p>
-
-                        <div class="dev-spec-grid">
-                            <div class="dev-spec-item">
-                                <i class="fa-solid fa-id-card"></i>
-                                <div>
-                                    <span class="dev-spec-label">NPM</span>
-                                    <span class="dev-spec-value">24670109</span>
-                                </div>
-                            </div>
-                            <div class="dev-spec-item">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                                <div>
-                                    <span class="dev-spec-label">Program Studi</span>
-                                    <span class="dev-spec-value">Informatika</span>
-                                </div>
-                            </div>
-                            <div class="dev-spec-item">
-                                <i class="fa-solid fa-university"></i>
-                                <div>
-                                    <span class="dev-spec-label">Perguruan Tinggi</span>
-                                    <span class="dev-spec-value">Universitas PGRI Semarang</span>
-                                </div>
-                            </div>
-                            <div class="dev-spec-item">
-                                <i class="fa-solid fa-map-pin"></i>
-                                <div>
-                                    <span class="dev-spec-label">Wilayah Penelitian</span>
-                                    <span class="dev-spec-value">Kabupaten Pekalongan (2024)</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="dev-button-group">
-                            <a href="https://github.com/Luthfi1006/WEB_GIS" target="_blank" class="btn btn-primary">
-                                <i class="fa-brands fa-github"></i> Kunjungi GitHub
-                            </a>
-                            <a href="mailto:luthfiabdullahmuhamad@gmail.com" class="btn btn-secondary">
-                                <i class="fa-solid fa-envelope"></i> Kontak Email
-                            </a>
-                        </div>
+                    <div class="academic-prose">
+                        <p>Pada <strong>Kuadran II</strong>, <strong>Buaran</strong> memiliki kepadatan tertinggi (5.095 jiwa/km²) tetapi hanya mencatat 1.169 murid SMP, diikuti <strong>Tirto</strong> (4.504 jiwa/km²; 1.516 murid) dan <strong>Karangdadap</strong> (2.119 jiwa/km²; 1.427 murid). Kondisi ini tidak otomatis menandakan kekurangan sekolah, melainkan berpotensi dipengaruhi pilihan masyarakat terhadap MTs/pesantren di luar tabel Kemendikbudristek serta mobilitas pelajar ke Kota Pekalongan.</p>
+                        <p>Sebaliknya, pada <strong>Kuadran IV</strong>, <strong>Kajen</strong> berkepadatan di bawah rata-rata (1.056 jiwa/km²) namun menampung murid terbanyak kedua (3.152 murid), bersama <strong>Bojong</strong> (2.572 murid) dan <strong>Kesesi</strong> (2.052 murid), yang mencerminkan luas wilayah administratif besar dan peran Kajen sebagai ibu kota penarik siswa lintas kecamatan.</p>
                     </div>
-                </div>
+                </article>
+
+                <article class="card finding-card">
+                    <div class="card-title-box">
+                        <div class="card-title-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h4>Kesimpulan &amp; Implikasi Kebijakan</h4>
+                    </div>
+                    <div class="academic-prose">
+                        <p>Pemetaan Natural Breaks menegaskan kontras utara–selatan Kabupaten Pekalongan tahun 2024: koridor perkotaan utara berpenduduk padat (puncak di <strong>Buaran</strong> 5.095 jiwa/km²), sedangkan perbukitan selatan berpenduduk jarang (terendah <strong>Petungkriyono</strong> 185 jiwa/km² dan 381 murid). Konsentrasi murid SMP tertinggi berada di <strong>Kedungwuni</strong> (3.535), <strong>Kajen</strong> (3.152), dan <strong>Sragi</strong> (3.020).</p>
+                        <p>Sebagai instrumen <strong>skrining awal (early screening)</strong>, temuan ini membantu Dinas Pendidikan memprioritaskan pemantauan daya tampung sekolah pada <strong>Kuadran I dan IV</strong> serta menelusuri pola mobilitas pelajar dan preferensi jenjang sederajat pada <strong>Kuadran II</strong>.</p>
+                    </div>
+                </article>
+
+                <article class="card finding-card">
+                    <div class="card-title-box">
+                        <div class="card-title-icon"><i class="fa-solid fa-flask"></i></div>
+                        <h4>Batasan &amp; Saran Riset Lanjutan</h4>
+                    </div>
+                    <div class="academic-prose">
+                        <p>Analisis ini bersifat <em>cross-sectional</em> tahun 2024 dan korelasional tanpa menyimpulkan hubungan sebab-akibat. Variabel murid masih terbatas pada SMP Kemendikbudristek, serta belum memasukkan struktur penduduk usia sekolah (13–15 tahun), rasio rombongan belajar, maupun data peserta didik MTs Kementerian Agama.</p>
+                        <p>Penelitian selanjutnya disarankan mengintegrasikan data murid <strong>MTs</strong>, data demografi usia 13–15 tahun, titik koordinat lokasi sekolah, serta uji autokorelasi spasial seperti <strong>Moran's I</strong> atau <strong>LISA</strong> untuk mendeteksi pengelompokan spasial secara lebih presisi.</p>
+                    </div>
+                </article>
             </div>
+
+            <details class="article-meta-details">
+                <summary>
+                    <span><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i> Informasi Artikel Ilmiah &amp; Daftar Referensi (9 Sumber)</span>
+                    <span class="meta-toggle-hint">Klik untuk membuka</span>
+                </summary>
+                <div class="article-meta-body">
+                    <div class="article-citation-box">
+                        <strong>Penulis:</strong> Muhamad Luthfi Abdullah &amp; Bambang Agus Herlambang, S.Kom., M.Kom. — Program Studi Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang (Jl. Sidodadi Timur 24, Semarang · <span class="mono">bambangagusherlambang@upgris.ac.id</span>).
+                    </div>
+                    <ol class="reference-list">
+                        <li>Burrough PA, McDonnell RA. (1998). <em>Principles of Geographical Information Systems</em>. Oxford: Oxford University Press.</li>
+                        <li>Badan Pusat Statistik Kabupaten Pekalongan. (2025). <em>Kabupaten Pekalongan Dalam Angka 2025</em>. Kajen: BPS Kabupaten Pekalongan.</li>
+                        <li>Badan Pusat Statistik Kabupaten Pekalongan. (2025). <em>Kepadatan Penduduk Menurut Kecamatan di Kabupaten Pekalongan</em>. Kajen: Tabel Statistik BPS Kabupaten Pekalongan.</li>
+                        <li>Badan Pusat Statistik Kabupaten Pekalongan. (2025). <em>Jumlah Satuan Pendidikan, Kepala Sekolah dan Guru, serta Peserta Didik Sekolah Menengah Pertama (SMP) Menurut Kecamatan di Kabupaten Pekalongan</em>. Kajen: BPS Kabupaten Pekalongan.</li>
+                        <li>Sukarna, Awi, Sutamrin. (2020). Analisis Spasial Sebaran Penyakit Menular Kota Makassar Tahun 2018. <em>BAREKENG: Jurnal Ilmu Matematika dan Terapan</em>.</li>
+                        <li>QGIS Development Team. (2018). <em>QGIS Geographic Information System (Version 2.18.18)</em>. Open Source Geospatial Foundation Project.</li>
+                        <li>Jenks GF. (1967). The Data Model Concept in Statistical Mapping. <em>International Yearbook of Cartography</em>, 7: 186–190.</li>
+                        <li>Walpole RE, Myers RH, Myers SL, Ye K. (2012). <em>Probability &amp; Statistics for Engineers &amp; Scientists</em> (9th ed.). Boston: Pearson Education.</li>
+                        <li>Sugiyono. (2019). <em>Metode Penelitian Kuantitatif, Kualitatif, dan R&amp;D</em>. Bandung: Alfabeta.</li>
+                    </ol>
+                </div>
+            </details>
         </section>
 
         <!-- ===== FOOTER ===== -->
-        <footer>
-            <p>&copy; 2024 Muhamad Luthfi Abdullah — Sistem Informasi Geografis Kabupaten Pekalongan.</p>
-            <p style="margin-top: 8px; font-size: 0.78rem;">
-                Dibangun menggunakan QGIS 2.18.18, OpenLayers, Chart.js, dan Vanilla HTML5/CSS3.
-            </p>
+        <footer id="pengembang">
+            <div class="footer-dev">
+                <div class="footer-dev-identity">
+                    <img src="images/Photo_profil.jpeg" alt="Foto profil Muhamad Luthfi Abdullah" class="footer-dev-avatar">
+                    <div class="footer-dev-meta">
+                        <span class="footer-dev-label">Pengembang WebGIS</span>
+                        <strong>Muhamad Luthfi Abdullah</strong>
+                        <span>Informatika · NPM 24670109 · Universitas PGRI Semarang</span>
+                    </div>
+                </div>
+                <div class="footer-dev-links">
+                    <a href="https://github.com/Luthfi1006/WEB_GIS" target="_blank" rel="noopener noreferrer" class="footer-dev-link">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                    </a>
+                    <a href="mailto:luthfiabdullahmuhamad@gmail.com" class="footer-dev-link">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i> Email
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Muhamad Luthfi Abdullah — Sistem Informasi Geografis Kabupaten Pekalongan.</p>
+                <p>Dibangun menggunakan QGIS 2.18.18, OpenLayers, Chart.js, dan Vanilla HTML5/CSS3.</p>
+            </div>
         </footer>
 
     </div>

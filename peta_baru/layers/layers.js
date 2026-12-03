@@ -74,17 +74,25 @@ features_Pekalongan.forEach(function(feature) {
 });
 
 var vectorSource_Pekalongan = new ol.source.Vector({ features: features_Pekalongan });
+window.focusedKecamatan = null;
+window.activeQuadrantFilter = null;
 
-function buildPolygonStyle(feature, fillColor) {
+function buildPolygonStyle(feature, fillColor, options) {
     var label = feature.get('WADMKC') ? String(feature.get('WADMKC')) : '';
+    var isFocused = Boolean(window.focusedKecamatan && label.toLowerCase() === String(window.focusedKecamatan).toLowerCase());
+    var isMuted = Boolean(options && options.muted);
     return new ol.style.Style({
-        stroke: new ol.style.Stroke({ color: 'rgba(15, 23, 42, 0.9)', width: 1.2 }),
-        fill: new ol.style.Fill({ color: fillColor }),
+        zIndex: isFocused ? 10 : isMuted ? 1 : 2,
+        stroke: new ol.style.Stroke({
+            color: isFocused ? '#ffffff' : isMuted ? 'rgba(148, 163, 184, 0.35)' : 'rgba(15, 23, 42, 0.9)',
+            width: isFocused ? 3 : isMuted ? 0.8 : 1.2
+        }),
+        fill: new ol.style.Fill({ color: isMuted ? 'rgba(15, 23, 42, 0.25)' : fillColor }),
         text: new ol.style.Text({
             text: label,
-            font: '600 10px "Segoe UI", sans-serif',
-            fill: new ol.style.Fill({ color: '#0f172a' }),
-            stroke: new ol.style.Stroke({ color: 'rgba(255, 255, 255, 0.9)', width: 3 })
+            font: isFocused ? '700 11px "Segoe UI", sans-serif' : '600 10px "Segoe UI", sans-serif',
+            fill: new ol.style.Fill({ color: isMuted ? 'rgba(203, 213, 225, 0.45)' : '#0f172a' }),
+            stroke: new ol.style.Stroke({ color: isMuted ? 'rgba(15, 23, 42, 0.5)' : 'rgba(255, 255, 255, 0.92)', width: isFocused ? 4 : 3 })
         })
     });
 }
@@ -114,10 +122,17 @@ var lyr_Peta_Kuadran_3 = new ol.layer.Vector({
     source: vectorSource_Pekalongan,
     style: function(feature) {
         var q = feature.get('kuadran');
-        return buildPolygonStyle(feature, quadrantColors[q] || 'rgba(100, 116, 139, 0.85)');
+        var muted = Boolean(window.activeQuadrantFilter && q !== window.activeQuadrantFilter);
+        return buildPolygonStyle(feature, quadrantColors[q] || 'rgba(100, 116, 139, 0.85)', { muted: muted });
     },
     title: 'Klasifikasi Kuadran'
 });
+
+window.refreshMapStyles = function() {
+    lyr_Peta_Penduduk_1.changed();
+    lyr_Peta_Murid_2.changed();
+    lyr_Peta_Kuadran_3.changed();
+};
 
 lyr_Perbandingan_0.setVisible(true);
 lyr_Peta_Penduduk_1.setVisible(true);

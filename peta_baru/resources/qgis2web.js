@@ -3,7 +3,14 @@ var content = document.getElementById('popup-content');
 var closer = document.getElementById('popup-closer');
 var overlayPopup = new ol.Overlay({ element: container, positioning: 'bottom-center', offset: [0, -12], autoPan: false });
 ol.proj.get('EPSG:4326').setExtent([-180, -90, 180, 90]);
+var pinnedKecamatan = null;
+
 closer.onclick = function() {
+    pinnedKecamatan = null;
+    window.focusedKecamatan = null;
+    if (window.refreshMapStyles) window.refreshMapStyles();
+    var jumpSelect = document.getElementById('kecamatan-jump');
+    if (jumpSelect) jumpSelect.value = '';
     container.style.display = 'none';
     closer.blur();
     return false;
@@ -78,11 +85,79 @@ function getFeatureAtPixel(pixel, layer) {
     });
 }
 
+function getFeatureCenterCoordinate(feature) {
+    var geometry = feature.getGeometry();
+    if (!geometry) return null;
+    var type = geometry.getType();
+    if (type === 'Polygon') return geometry.getInteriorPoint().getCoordinates();
+    if (type === 'MultiPolygon') {
+        var polygons = geometry.getPolygons();
+        if (polygons.length > 0) {
+            var largest = polygons.reduce(function(best, poly) {
+                return poly.getArea() > best.getArea() ? poly : best;
+            }, polygons[0]);
+            return largest.getInteriorPoint().getCoordinates();
+        }
+    }
+    return ol.extent.getCenter(geometry.getExtent());
+}
+
+function syncKecamatanSelect(name) {
+    var jumpSelect = document.getElementById('kecamatan-jump');
+    if (jumpSelect) jumpSelect.value = name || '';
+}
+
+window.clearMapFocus = function() {
+    pinnedKecamatan = null;
+    window.focusedKecamatan = null;
+    syncKecamatanSelect('');
+    if (window.refreshMapStyles) window.refreshMapStyles();
+    container.style.display = 'none';
+};
+
+window.focusKecamatan = function(name) {
+    if (!name) {
+        window.clearMapFocus();
+        return;
+    }
+    var targetName = String(name).trim().toLowerCase();
+    var feature = features_Pekalongan.find(function(candidate) {
+        return String(candidate.get('WADMKC') || '').trim().toLowerCase() === targetName;
+    });
+    if (!feature) return;
+
+    var officialName = String(feature.get('WADMKC'));
+    pinnedKecamatan = officialName;
+    window.focusedKecamatan = officialName;
+    syncKecamatanSelect(officialName);
+    if (window.refreshMapStyles) window.refreshMapStyles();
+
+    var geometry = feature.getGeometry();
+    if (geometry) {
+        map.getView().fit(geometry.getExtent(), {
+            size: map.getSize(),
+            padding: window.innerWidth <= 600 ? [180, 24, 140, 24] : [72, 260, 72, 72],
+            maxZoom: 13,
+            duration: 500
+        });
+    }
+    var centerCoord = getFeatureCenterCoordinate(feature);
+    if (centerCoord) renderFeaturePopup(feature, centerCoord, getActiveLayer());
+};
+
 map.on('singleclick', function(event) {
     var activeLayer = getActiveLayer();
     var feature = getFeatureAtPixel(event.pixel, activeLayer);
-    if (feature) renderFeaturePopup(feature, event.coordinate, activeLayer);
-    else container.style.display = 'none';
+    if (feature) {
+        var officialName = String(feature.get('WADMKC'));
+        pinnedKecamatan = officialName;
+        window.focusedKecamatan = officialName;
+        syncKecamatanSelect(officialName);
+        if (window.refreshMapStyles) window.refreshMapStyles();
+        renderFeaturePopup(feature, event.coordinate, activeLayer);
+    } else {
+        window.clearMapFocus();
+    }
 });
 
 map.on('pointermove', function(event) {
@@ -93,11 +168,25 @@ map.on('pointermove', function(event) {
     var activeLayer = getActiveLayer();
     var feature = getFeatureAtPixel(event.pixel, activeLayer);
     map.getTargetElement().style.cursor = feature ? 'pointer' : '';
-    if (feature) renderFeaturePopup(feature, event.coordinate, activeLayer);
-    else container.style.display = 'none';
+    if (feature) {
+        renderFeaturePopup(feature, event.coordinate, activeLayer);
+    } else if (!pinnedKecamatan) {
+        container.style.display = 'none';
+    }
 });
 
 map.getInteractions().getArray().forEach(function(interaction) {
     if (interaction instanceof ol.interaction.MouseWheelZoom) interaction.D = 220;
     if (interaction instanceof ol.interaction.DoubleClickZoom) interaction.v = 220;
 });
+
+window.addEventListener('message', function(event) {
+    var payload = event.data;
+    if (payload && payload.type === 'focus-kecamatan' && typeof payload.name === 'string') {
+        window.focusKecamatan(payload.name);
+    }
+});
+
+if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: 'map-ready' }, '*');
+}
