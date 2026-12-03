@@ -297,6 +297,33 @@ body {
     margin-bottom: 50px;
 }
 
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active,
+.btn-nav-action:active,
+.nav-link:active,
+.map-fullscreen-link:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.btn:focus-visible,
+.btn-nav-action:focus-visible,
+.nav-link:focus-visible,
+.map-fullscreen-link:focus-visible,
+.stat-card:focus-visible,
+.academic-item:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+}
+
+.is-clicked {
+    transform: scale(0.985);
+    border-color: rgba(52, 211, 153, 0.55) !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), var(--shadow-md) !important;
+}
+
 /* BUTTONS */
 .btn {
     display: inline-flex;
@@ -493,6 +520,47 @@ body {
 .card:hover {
     border-color: rgba(255, 255, 255, 0.16);
 }
+
+.flowchart-card {
+    margin-top: 24px;
+    padding: clamp(16px, 3vw, 26px);
+    overflow: hidden;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-xl);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+}
+
+.flowchart-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.flowchart-caption > span:last-child { display: grid; gap: 3px; }
+.flowchart-caption strong { color: #fff; font-family: 'Outfit', sans-serif; font-size: 1rem; }
+.flowchart-caption small, .flowchart-hint { color: var(--text-muted); font-size: 0.82rem; }
+
+.flowchart-image-link {
+    display: block;
+    overflow: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: #fff;
+    cursor: zoom-in;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flowchart-image-link:hover,
+.flowchart-image-link:focus-visible {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+    outline: none;
+}
+
+.flowchart-image-link img { display: block; width: 100%; height: auto; }
+.flowchart-hint { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
 
 /* ===== SPLIT 2 COLUMN GRID ===== */
 .grid-2 {

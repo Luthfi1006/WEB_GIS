@@ -66,6 +66,32 @@
             align-items: center;
             justify-content: space-between;
         }
+        .map-control-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 2px;
+        }
+        .map-control-actions button {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 34px;
+            padding: 7px 9px;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 7px;
+            background: rgba(255,255,255,.07);
+            color: #e2e8f0;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease, transform .2s ease;
+        }
+        .map-control-actions button:hover { background: rgba(78,204,163,.18); border-color: #4ecca3; }
+        .map-control-actions button:active { transform: scale(.96); }
+        .map-control-actions button:focus-visible { outline: 2px solid #4ecca3; outline-offset: 2px; }
+        .map-control-actions button.is-clicked { background: rgba(78,204,163,.26); border-color: #4ecca3; }
         .layer-toggle-btn {
             display: flex;
             align-items: center;
@@ -80,6 +106,13 @@
             transition: all 0.2s ease;
             text-align: left;
             outline: none;
+        }
+        .layer-toggle-btn:active {
+            transform: scale(0.97);
+        }
+        .layer-toggle-btn.is-clicked {
+            transform: scale(0.98);
+            box-shadow: 0 0 0 3px rgba(78, 204, 163, 0.25);
         }
         .layer-toggle-btn.active-penduduk {
             background: #4ecca3;
@@ -191,15 +224,18 @@
                 <span>Pilih Layer Tematik</span>
                 <span id="active-indicator" style="color:#4ecca3;">● Aktif</span>
             </div>
-            <button id="btn-penduduk" class="layer-toggle-btn active-penduduk" onclick="setLayer('penduduk')">
+            <button id="btn-penduduk" type="button" aria-pressed="true" class="layer-toggle-btn active-penduduk" onclick="setLayer('penduduk')">
                 👥 Kepadatan Penduduk
             </button>
-            <button id="btn-murid" class="layer-toggle-btn inactive" onclick="setLayer('murid')">
+            <button id="btn-murid" type="button" aria-pressed="false" class="layer-toggle-btn inactive" onclick="setLayer('murid')">
                 🎓 Jumlah Murid SMP
             </button>
-            <button id="btn-kuadran" class="layer-toggle-btn inactive" onclick="setLayer('kuadran')">
+            <button id="btn-kuadran" type="button" aria-pressed="false" class="layer-toggle-btn inactive" onclick="setLayer('kuadran')">
                 ◉ Klasifikasi Kuadran
             </button>
+            <div class="map-control-actions" aria-label="Kontrol tampilan peta">
+                <button id="zoom-to-layer" type="button" onclick="zoomToLayer()" title="Tampilkan seluruh wilayah tematik"><span aria-hidden="true">⊙</span> Zoom ke layer</button>
+            </div>
         </div>
         <div id="map-legend" class="map-legend" aria-live="polite"></div>
 
@@ -236,12 +272,31 @@
         legend.innerHTML = '<div class="map-legend-title">' + config.title + '</div>' + entries;
     }
 
+    function zoomToLayer() {
+        var extent = vectorSource_Pekalongan.getExtent();
+        if (!extent || extent.some(function(value) { return !Number.isFinite(value); })) return;
+
+        map.getView().fit(extent, {
+            size: map.getSize(),
+            padding: window.innerWidth <= 600 ? [190, 16, 140, 16] : [48, 250, 48, 48],
+            maxZoom: 12,
+            duration: 500
+        });
+        var zoomButton = document.getElementById('zoom-to-layer');
+        zoomButton.classList.add('is-clicked');
+        window.setTimeout(function() { zoomButton.classList.remove('is-clicked'); }, 450);
+    }
+
     function setLayer(selected) {
         Object.keys(mapLayerConfig).forEach(function(key) {
             var config = mapLayerConfig[key];
             config.layer.setVisible(key === selected);
             config.button.className = 'layer-toggle-btn ' + (key === selected ? config.active : 'inactive');
+            config.button.setAttribute('aria-pressed', String(key === selected));
         });
+        var activeBtn = mapLayerConfig[selected].button;
+        activeBtn.classList.add('is-clicked');
+        window.setTimeout(function() { activeBtn.classList.remove('is-clicked'); }, 220);
         document.getElementById('active-indicator').style.color = mapLayerConfig[selected].color;
         document.getElementById('popup').style.display = 'none';
         window.activeMapLayer = selected;

@@ -37,7 +37,32 @@ const formatNumber = value => Number(value).toLocaleString('id-ID');
     initTable(dataKecamatan);
     initSearchFilter();
     initScrollSpy();
+    initInteractiveFeedback();
 });
+
+function initInteractiveFeedback() {
+    const interactiveElements = document.querySelectorAll('.btn, .btn-nav-action, .nav-link, .map-fullscreen-link, .stat-card, .academic-item, .analysis-summary-card, .chart-card, .dev-card');
+
+    interactiveElements.forEach(element => {
+        if (!element.matches('a, button') && !element.hasAttribute('tabindex')) {
+            element.setAttribute('tabindex', '0');
+        }
+
+        element.addEventListener('click', () => {
+            element.classList.add('is-clicked');
+            window.setTimeout(() => element.classList.remove('is-clicked'), 220);
+        });
+
+        if (!element.matches('a, button')) {
+            element.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    element.click();
+                }
+            });
+        }
+    });
+}
 
 function initSummaryStats() {
     const totalStudents = dataKecamatan.reduce((total, item) => total + item.murid, 0);
