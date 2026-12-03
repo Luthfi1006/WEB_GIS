@@ -7,7 +7,7 @@
 
 ## Tentang penelitian
 
-Penelitian mencakup 19 kecamatan di Kabupaten Pekalongan, menggunakan data BPS tahun 2024 dan batas administrasi yang diolah dengan QGIS 2.18.18. Analisis berfokus pada kepadatan penduduk serta jumlah murid SMP negeri dan swasta. Data MTs merupakan data terpisah dan tidak digabungkan ke dalam jumlah murid SMP.
+Penelitian mencakup 19 kecamatan di Kabupaten Pekalongan menggunakan data BPS tahun 2024 dan batas administrasi yang diolah dengan QGIS 2.18.18. Variabel murid berfokus khusus pada **31.931 murid SMP** binaan Kemendikbudristek (**24.792 negeri** dan **7.139 swasta**); data peserta didik MTs Kementerian Agama tercatat pada tabel terpisah dan tidak digabungkan.
 
 Hasil ringkasan yang ditampilkan pada aplikasi:
 
@@ -15,19 +15,20 @@ Hasil ringkasan yang ditampilkan pada aplikasi:
 | --- | ---: |
 | Rata-rata kepadatan penduduk (X̄) | 2.016,95 jiwa/km² |
 | Rata-rata jumlah murid SMP (Ȳ) | 1.680,58 murid |
-| Korelasi Pearson | r = 0,4351; p = 0,0626 |
-| Korelasi Spearman | ρ = 0,6789; p = 0,0014 |
+| Korelasi Pearson | r = 0,4351; r² = 18,93%; p = 0,0626 |
+| Korelasi Rank Spearman | ρ = 0,6789; p = 0,0014 |
+| Distribusi Kuadran (I / II / III / IV) | 5 / 3 / 8 / 3 kecamatan |
 
-Hasil korelasi merupakan ukuran asosiasi dan tidak digunakan untuk menyimpulkan hubungan sebab-akibat.
+Hasil analisis bersifat deskriptif-korelasional (*cross-sectional* 2024) sebagai skrining awal dan tidak menyimpulkan hubungan sebab-akibat.
 
 ## Fitur
 
-- Peta interaktif untuk kepadatan penduduk, jumlah murid SMP, dan klasifikasi kuadran.
-- Popup informasi kecamatan saat diarahkan atau diklik, legenda yang mengikuti layer terpilih, serta kontrol **Zoom ke layer** untuk kembali ke cakupan wilayah penelitian.
-- Peta layar penuh dengan navigasi kembali ke dashboard.
-- Diagram alir penelitian yang dapat dibuka dalam ukuran penuh.
-- Grafik statistik, ringkasan korelasi, dan tabel kecamatan yang dapat dicari dan difilter.
-- Tata letak responsif dan umpan balik interaksi pada elemen yang dapat diklik.
+- **Peta tematik interaktif:** Layer Kepadatan Penduduk, Jumlah Murid SMP (5 kelas *Natural Breaks*), dan Klasifikasi Kuadran dengan basemap Esri World Topographic.
+- **Kontrol peta lengkap:** Popup saat hover maupun diklik (tetap tertambat saat diklik), **Zoom ke layer**, dropdown loncat cepat ke kecamatan, filter kuadran melalui legenda, serta tampilan layar penuh dengan tombol kembali ke dashboard.
+- **Sinkronisasi dashboard ↔ peta:** Klik baris tabel, titik pada diagram pencar, atau chip kecamatan pada kartu kuadran untuk langsung mengarahkan dan menyorot kecamatan di peta.
+- **Visualisasi & narasi penelitian:** Ringkasan statistik deskriptif, diagram alir penelitian terstruktur (HTML/CSS), interpretasi hasil Pearson vs Spearman, rincian 4 kartu kuadran, serta bagian pembahasan wilayah anomali, kesimpulan, batasan, dan daftar referensi.
+- **Tabel interaktif & ekspor data:** Pencarian nama kecamatan, filter kuadran, serta tombol unduh `data/data_penelitian.csv`.
+- **Responsif & ringkas:** Tata letak adaptif untuk desktop dan mobile, umpan balik klik interaktif, serta informasi pengembang ringkas pada bagian footer.
 
 ## Teknologi
 
@@ -46,7 +47,7 @@ index.html                         Halaman utama dan dashboard
 assets/css/style.css               Gaya dan tata letak responsif
 assets/js/app.js                   Interaksi dashboard dan visualisasi
 data/data_penelitian.csv           Data penelitian 19 kecamatan
-images/                             Diagram alir dan gambar pendukung
+images/                            Latar beranda, foto profil, dan referensi diagram alir
 peta_baru/index.html                Halaman peta interaktif mandiri
 peta_baru/layers/                   Layer dan geometri peta
 peta_baru/resources/                OpenLayers dan utilitas peta
