@@ -1,58 +1,127 @@
-﻿ol.proj.get("EPSG:4326").setExtent([109.183361, -7.249712, 110.138559, -6.743911]);
-var wms_layers = [];
+﻿var wms_layers = [];
+var meanDensity = 2016.95;
+var meanStudents = 1680.58;
 
-        var lyr_Perbandingan_0 = new ol.layer.Tile({
-            'title': 'Perbandingan_0',
-            'type': 'base',
-            'opacity': 1.000000,
-            
-            
-            source: new ol.source.XYZ({
-    attributions: [new ol.Attribution({html: '<a href=""></a>'})],
-                url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
-            })
-        });var format_Peta_Penduduk_1 = new ol.format.GeoJSON();
-var features_Peta_Penduduk_1 = format_Peta_Penduduk_1.readFeatures(json_Peta_Penduduk_1, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:4326'});
-var jsonSource_Peta_Penduduk_1 = new ol.source.Vector({
-    attributions: [new ol.Attribution({html: '<a href=""></a>'})],
-});
-jsonSource_Peta_Penduduk_1.addFeatures(features_Peta_Penduduk_1);var lyr_Peta_Penduduk_1 = new ol.layer.Vector({
-                declutter: true,
-                source:jsonSource_Peta_Penduduk_1, 
-                style: style_Peta_Penduduk_1,
-    title: 'Peta_Penduduk<br />\
-    <img src="styles/legend/Peta_Penduduk_1_0.png" />  185 - 199 <br />\
-    <img src="styles/legend/Peta_Penduduk_1_1.png" />  199 - 1106 <br />\
-    <img src="styles/legend/Peta_Penduduk_1_2.png" />  1106 - 2119 <br />\
-    <img src="styles/legend/Peta_Penduduk_1_3.png" />  2119 - 2937 <br />\
-    <img src="styles/legend/Peta_Penduduk_1_4.png" />  2937 - 5095 <br />'
-        });var format_Peta_Murid_2 = new ol.format.GeoJSON();
-var features_Peta_Murid_2 = format_Peta_Murid_2.readFeatures(json_Peta_Murid_2, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:4326'});
-var jsonSource_Peta_Murid_2 = new ol.source.Vector({
-    attributions: [new ol.Attribution({html: '<a href=""></a>'})],
-});
-jsonSource_Peta_Murid_2.addFeatures(features_Peta_Murid_2);var lyr_Peta_Murid_2 = new ol.layer.Vector({
-                declutter: true,
-                source:jsonSource_Peta_Murid_2, 
-                style: style_Peta_Murid_2,
-    title: 'Peta_Murid<br />\
-    <img src="styles/legend/Peta_Murid_2_0.png" />  330 - 487 <br />\
-    <img src="styles/legend/Peta_Murid_2_1.png" />  487 - 1205 <br />\
-    <img src="styles/legend/Peta_Murid_2_2.png" />  1205 - 1961 <br />\
-    <img src="styles/legend/Peta_Murid_2_3.png" />  1961 - 2583 <br />\
-    <img src="styles/legend/Peta_Murid_2_4.png" />  2583 - 3524 <br />'
-        });
+var quadrantLabels = {
+    I: 'Kuadran I (Tinggi–Tinggi)',
+    II: 'Kuadran II (Tinggi–Rendah)',
+    III: 'Kuadran III (Rendah–Rendah)',
+    IV: 'Kuadran IV (Rendah–Tinggi)'
+};
 
-lyr_Perbandingan_0.setVisible(true);lyr_Peta_Penduduk_1.setVisible(true);lyr_Peta_Murid_2.setVisible(false);
-var layersList = [lyr_Perbandingan_0,lyr_Peta_Penduduk_1,lyr_Peta_Murid_2];
-lyr_Peta_Penduduk_1.set('fieldAliases', {'WADMKC': 'Kecamatan', 'Kepadatan': 'Kepadatan (jiwa/km²)', 'murid': 'Jumlah Murid', 'Murid_2024': 'Murid 2024', 'Kepadatan_penduduk_Kepadatan_2024': 'Kepadatan 2024', 'siswa_smp_sederajat_Jumlah_Murid': 'Siswa SMP Sederajat', });
-lyr_Peta_Murid_2.set('fieldAliases', {'WADMKC': 'Kecamatan', 'Kepadatan': 'Kepadatan (jiwa/km²)', 'murid': 'Jumlah Murid', 'Kepadatan_': 'Kepadatan', 'siswa_smp_': 'Siswa SMP', });
-lyr_Peta_Penduduk_1.set('fieldImages', {'WADMKC': 'TextEdit', 'Kepadatan': 'TextEdit', 'murid': 'TextEdit', 'Murid_2024': 'TextEdit', 'Kepadatan_penduduk_Kepadatan_2024': 'TextEdit', 'siswa_smp_sederajat_Jumlah_Murid': 'TextEdit', });
-lyr_Peta_Murid_2.set('fieldImages', {'WADMKC': 'TextEdit', 'Kepadatan': 'TextEdit', 'murid': 'TextEdit', 'Kepadatan_': 'TextEdit', 'siswa_smp_': 'TextEdit', });
-lyr_Peta_Penduduk_1.set('fieldLabels', {'WADMKC': 'inline label', 'Kepadatan': 'inline label', 'murid': 'inline label', 'Murid_2024': 'inline label', 'Kepadatan_penduduk_Kepadatan_2024': 'inline label', 'siswa_smp_sederajat_Jumlah_Murid': 'inline label', });
-lyr_Peta_Murid_2.set('fieldLabels', {'WADMKC': 'inline label', 'Kepadatan': 'inline label', 'murid': 'inline label', 'Kepadatan_': 'inline label', 'siswa_smp_': 'inline label', });
-lyr_Peta_Murid_2.on('precompose', function(evt) {
-    evt.context.globalCompositeOperation = 'normal';
+var quadrantColors = {
+    I: 'rgba(16, 185, 129, 0.88)',
+    II: 'rgba(244, 63, 94, 0.88)',
+    III: 'rgba(59, 130, 246, 0.88)',
+    IV: 'rgba(245, 158, 11, 0.88)'
+};
+
+var densityClasses = [
+    { min: 185, max: 614, label: 'Sangat Rendah', range: '185 – 614', color: 'rgba(13, 8, 135, 0.88)' },
+    { min: 615, max: 1106, label: 'Rendah', range: '615 – 1.106', color: 'rgba(126, 3, 168, 0.88)' },
+    { min: 1107, max: 2119, label: 'Sedang', range: '1.107 – 2.119', color: 'rgba(203, 71, 120, 0.88)' },
+    { min: 2120, max: 2937, label: 'Tinggi', range: '2.120 – 2.937', color: 'rgba(248, 149, 65, 0.88)' },
+    { min: 2938, max: 5095, label: 'Sangat Tinggi', range: '2.938 – 5.095', color: 'rgba(240, 249, 33, 0.88)' }
+];
+
+var studentClasses = [
+    { min: 381, max: 483, label: 'Sangat Rendah', range: '381 – 483', color: 'rgba(237, 248, 251, 0.90)' },
+    { min: 484, max: 1516, label: 'Rendah', range: '484 – 1.516', color: 'rgba(179, 205, 227, 0.90)' },
+    { min: 1517, max: 2052, label: 'Sedang', range: '1.517 – 2.052', color: 'rgba(140, 150, 198, 0.90)' },
+    { min: 2053, max: 3020, label: 'Tinggi', range: '2.053 – 3.020', color: 'rgba(136, 86, 167, 0.90)' },
+    { min: 3021, max: 3535, label: 'Sangat Tinggi', range: '3.021 – 3.535', color: 'rgba(129, 15, 124, 0.92)' }
+];
+
+function computeQuadrant(density, students) {
+    if (density > meanDensity && students > meanStudents) return 'I';
+    if (density > meanDensity && students <= meanStudents) return 'II';
+    if (density <= meanDensity && students <= meanStudents) return 'III';
+    return 'IV';
+}
+
+function classifyValue(value, classes) {
+    for (var i = 0; i < classes.length; i++) {
+        if (value >= classes[i].min && value <= classes[i].max) {
+            return classes[i];
+        }
+    }
+    return classes[classes.length - 1];
+}
+
+var lyr_Perbandingan_0 = new ol.layer.Tile({
+    title: 'Esri World Topographic Map',
+    type: 'base',
+    opacity: 1.0,
+    source: new ol.source.XYZ({
+        attributions: [new ol.Attribution({ html: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> — Sources: Esri, TomTom, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors' })],
+        maxZoom: 19,
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'
+    })
 });
+
+var format_Pekalongan = new ol.format.GeoJSON();
+var features_Pekalongan = format_Pekalongan.readFeatures(json_Peta_Penduduk_1, {
+    dataProjection: 'EPSG:4326',
+    featureProjection: 'EPSG:4326'
+});
+
+features_Pekalongan.forEach(function(feature) {
+    var density = Number(feature.get('Kepadatan'));
+    var students = Number(feature.get('murid'));
+    feature.set('kepadatanNum', density);
+    feature.set('muridNum', students);
+    feature.set('kuadran', computeQuadrant(density, students));
+});
+
+var vectorSource_Pekalongan = new ol.source.Vector({ features: features_Pekalongan });
+
+function buildPolygonStyle(feature, fillColor) {
+    var label = feature.get('WADMKC') ? String(feature.get('WADMKC')) : '';
+    return new ol.style.Style({
+        stroke: new ol.style.Stroke({ color: 'rgba(15, 23, 42, 0.9)', width: 1.2 }),
+        fill: new ol.style.Fill({ color: fillColor }),
+        text: new ol.style.Text({
+            text: label,
+            font: '600 10px "Segoe UI", sans-serif',
+            fill: new ol.style.Fill({ color: '#0f172a' }),
+            stroke: new ol.style.Stroke({ color: 'rgba(255, 255, 255, 0.9)', width: 3 })
+        })
+    });
+}
+
+var lyr_Peta_Penduduk_1 = new ol.layer.Vector({
+    declutter: true,
+    source: vectorSource_Pekalongan,
+    style: function(feature) {
+        var cls = classifyValue(feature.get('kepadatanNum'), densityClasses);
+        return buildPolygonStyle(feature, cls.color);
+    },
+    title: 'Kepadatan Penduduk'
+});
+
+var lyr_Peta_Murid_2 = new ol.layer.Vector({
+    declutter: true,
+    source: vectorSource_Pekalongan,
+    style: function(feature) {
+        var cls = classifyValue(feature.get('muridNum'), studentClasses);
+        return buildPolygonStyle(feature, cls.color);
+    },
+    title: 'Jumlah Murid SMP'
+});
+
+var lyr_Peta_Kuadran_3 = new ol.layer.Vector({
+    declutter: true,
+    source: vectorSource_Pekalongan,
+    style: function(feature) {
+        var q = feature.get('kuadran');
+        return buildPolygonStyle(feature, quadrantColors[q] || 'rgba(100, 116, 139, 0.85)');
+    },
+    title: 'Klasifikasi Kuadran'
+});
+
+lyr_Perbandingan_0.setVisible(true);
+lyr_Peta_Penduduk_1.setVisible(true);
+lyr_Peta_Murid_2.setVisible(false);
+lyr_Peta_Kuadran_3.setVisible(false);
+
+var layersList = [lyr_Perbandingan_0, lyr_Peta_Penduduk_1, lyr_Peta_Murid_2, lyr_Peta_Kuadran_3];

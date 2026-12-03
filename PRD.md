@@ -1,26 +1,26 @@
 # Product Requirements Document (PRD)
-**Sistem Informasi Geografis (SIG) Kabupaten Pekalongan**
 
-## 1. Tujuan Produk
-Membangun platform WebGIS interaktif yang menyajikan data spasial mengenai kepadatan penduduk dan distribusi siswa SMP (Negeri dan Swasta) di 19 kecamatan Kabupaten Pekalongan untuk mendukung analisis geografis kependudukan dan pendidikan.
+## Produk
+WebGIS Kabupaten Pekalongan untuk menyajikan penelitian analisis spasial kepadatan penduduk dan jumlah murid SMP tahun 2024.
 
-## 2. Target Pengguna
-- Akademisi dan Peneliti
-- Pemerintah Daerah Kabupaten Pekalongan
-- Masyarakat Umum
+## Pengguna
+Akademisi, peneliti, pemerintah daerah, dan masyarakat umum.
 
-## 3. Fitur Utama
-- **Integrasi Peta QGIS**: Peta interaktif yang diekspor dari QGIS 2.18.18 menggunakan plugin Create Web Map (Leaflet.js) dan di-embed ke website utama.
-- **Peta Tematik (Choropleth)**: Gradasi warna berdasarkan tingkat kepadatan penduduk dan jumlah murid.
-- **Popup Informasi**: Menampilkan data detail per kecamatan saat area poligon di-klik.
-- **Visualisasi Grafik (Dashboard)**: Grafik batang (Chart.js) yang membandingkan total siswa SMP Negeri vs Swasta di seluruh kecamatan.
+## Kebutuhan utama
+- Menampilkan 19 kecamatan dengan data BPS tahun 2024.
+- Menyediakan peta choropleth kepadatan penduduk dan jumlah murid SMP menggunakan 5 kelas Natural Breaks.
+- Menyediakan layer klasifikasi kuadran: I Tinggi–Tinggi, II Tinggi–Rendah, III Rendah–Rendah, IV Rendah–Tinggi.
+- Popup hanya menampilkan informasi relevan: nama kecamatan, nilai variabel untuk layer aktif, kelas peta, dan/atau kategori kuadran.
+- Menampilkan hasil korelasi Pearson, Spearman, diagram pencar dengan garis rata-rata, diagram distribusi kuadran, komparasi variabel, dan tabel filterable.
+- Menyatakan bahwa analisis merupakan skrining awal dan bukan bukti sebab-akibat.
 
-## 4. Ruang Lingkup Data
-- **Batas Administrasi**: 19 Kecamatan di Kabupaten Pekalongan.
-- **Atribut**: Kepadatan penduduk (jiwa/km2), Jumlah Murid SMP Negeri, Jumlah Murid SMP Swasta.
-- **Sumber Data**: BPS Kabupaten Pekalongan (2024).
+## Nilai analisis
+- Total murid SMP: 31.931 (24.792 negeri dan 7.139 swasta).
+- Rata-rata kepadatan: 2.016,95 jiwa/km².
+- Rata-rata murid SMP: 1.680,58 murid.
+- Pearson r = 0,4351; r² = 18,93%; p = 0,0626.
+- Spearman ρ = 0,6789; p = 0,0014.
+- Distribusi kuadran: I = 5, II = 3, III = 8, IV = 3 kecamatan.
 
-## 5. Metrik Kesuksesan
-- Peta spasial dapat diakses dan di-load kurang dari 3 detik di browser.
-- Peta `iframe` dari direktori ekspor QGIS berjalan sinkron dengan UI website utama.
-- Grafik Chart.js merender dengan akurat berdasarkan dataset CSV.
+## Teknologi dan batasan
+HTML, CSS, JavaScript vanilla, Chart.js, OpenLayers, GeoJSON, dan basemap OpenStreetMap. Aplikasi berjalan statis di browser tanpa backend/database.

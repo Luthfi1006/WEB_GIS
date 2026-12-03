@@ -1,33 +1,37 @@
-﻿// Data Resmi 19 Kecamatan di Kabupaten Pekalongan (BPS 2024 / QGIS)
+﻿// Validated BPS Kabupaten Pekalongan 2024 values from Table 3.
 const dataKecamatan = [
-    { no: 1, nama: 'Kandangserang', kepadatan: 614, murid: 1050, zona: 'Selatan (Pegunungan)' },
-    { no: 2, nama: 'Paninggaran', kepadatan: 483, murid: 1020, zona: 'Selatan (Pegunungan)' },
-    { no: 3, nama: 'Lebakbarang', kepadatan: 199, murid: 402, zona: 'Selatan (Pegunungan)' },
-    { no: 4, nama: 'Petungkriyono', kepadatan: 185, murid: 381, zona: 'Selatan (Pegunungan)' },
-    { no: 5, nama: 'Talun', kepadatan: 560, murid: 483, zona: 'Tengah' },
-    { no: 6, nama: 'Doro', kepadatan: 709, murid: 1058, zona: 'Tengah' },
-    { no: 7, nama: 'Karanganyar', kepadatan: 773, murid: 1154, zona: 'Tengah' },
-    { no: 8, nama: 'Kajen', kepadatan: 1056, murid: 3152, zona: 'Pusat Pemerintahan' },
-    { no: 9, nama: 'Kesesi', kepadatan: 1106, murid: 2052, zona: 'Barat' },
-    { no: 10, nama: 'Sragi', kepadatan: 2068, murid: 3020, zona: 'Barat' },
-    { no: 11, nama: 'Bojong', kepadatan: 1986, murid: 2572, zona: 'Tengah' },
-    { no: 12, nama: 'Wonopringgo', kepadatan: 2666, murid: 2903, zona: 'Tengah' },
-    { no: 13, nama: 'Kedungwuni', kepadatan: 4550, murid: 3535, zona: 'Pesisir / Perkotaan' },
-    { no: 14, nama: 'Buaran', kepadatan: 5095, murid: 1169, zona: 'Pesisir / Perkotaan' },
-    { no: 15, nama: 'Tirto', kepadatan: 4504, murid: 1516, zona: 'Pesisir / Perkotaan' },
-    { no: 16, nama: 'Wiradesa', kepadatan: 5061, murid: 1937, zona: 'Pesisir / Pantura' },
-    { no: 17, nama: 'Siwalan', kepadatan: 1651, murid: 1241, zona: 'Pesisir / Pantura' },
-    { no: 18, nama: 'Karangdadap', kepadatan: 2119, murid: 1427, zona: 'Tengah' },
-    { no: 19, nama: 'Wonokerto', kepadatan: 2937, murid: 1859, zona: 'Pesisir / Pantura' }
+    { no: 1, nama: 'Kandangserang', kepadatan: 614, murid: 1050, kuadran: 'III' },
+    { no: 2, nama: 'Paninggaran', kepadatan: 483, murid: 1020, kuadran: 'III' },
+    { no: 3, nama: 'Lebakbarang', kepadatan: 199, murid: 402, kuadran: 'III' },
+    { no: 4, nama: 'Petungkriyono', kepadatan: 185, murid: 381, kuadran: 'III' },
+    { no: 5, nama: 'Talun', kepadatan: 560, murid: 483, kuadran: 'III' },
+    { no: 6, nama: 'Doro', kepadatan: 709, murid: 1058, kuadran: 'III' },
+    { no: 7, nama: 'Karanganyar', kepadatan: 773, murid: 1154, kuadran: 'III' },
+    { no: 8, nama: 'Kajen', kepadatan: 1056, murid: 3152, kuadran: 'IV' },
+    { no: 9, nama: 'Kesesi', kepadatan: 1106, murid: 2052, kuadran: 'IV' },
+    { no: 10, nama: 'Sragi', kepadatan: 2068, murid: 3020, kuadran: 'I' },
+    { no: 11, nama: 'Siwalan', kepadatan: 1651, murid: 1241, kuadran: 'III' },
+    { no: 12, nama: 'Bojong', kepadatan: 1986, murid: 2572, kuadran: 'IV' },
+    { no: 13, nama: 'Wonopringgo', kepadatan: 2666, murid: 2903, kuadran: 'I' },
+    { no: 14, nama: 'Kedungwuni', kepadatan: 4550, murid: 3535, kuadran: 'I' },
+    { no: 15, nama: 'Karangdadap', kepadatan: 2119, murid: 1427, kuadran: 'II' },
+    { no: 16, nama: 'Buaran', kepadatan: 5095, murid: 1169, kuadran: 'II' },
+    { no: 17, nama: 'Tirto', kepadatan: 4504, murid: 1516, kuadran: 'II' },
+    { no: 18, nama: 'Wiradesa', kepadatan: 5061, murid: 1937, kuadran: 'I' },
+    { no: 19, nama: 'Wonokerto', kepadatan: 2937, murid: 1859, kuadran: 'I' }
 ];
 
-function getKategoriKepadatan(kepadatan) {
-    if (kepadatan > 3000) return { label: 'Tinggi', class: 'badge-tinggi', icon: 'fa-triangle-exclamation' };
-    if (kepadatan >= 1000) return { label: 'Sedang', class: 'badge-sedang', icon: 'fa-circle-check' };
-    return { label: 'Rendah', class: 'badge-rendah', icon: 'fa-circle-info' };
-}
+const quadrantInfo = {
+    I: { label: 'Kuadran I · Tinggi–Tinggi', className: 'quadrant-i', color: '#34d399' },
+    II: { label: 'Kuadran II · Tinggi–Rendah', className: 'quadrant-ii', color: '#fb7185' },
+    III: { label: 'Kuadran III · Rendah–Rendah', className: 'quadrant-iii', color: '#60a5fa' },
+    IV: { label: 'Kuadran IV · Rendah–Tinggi', className: 'quadrant-iv', color: '#fbbf24' }
+};
+const meanDensity = 2016.95;
+const meanStudents = 1680.58;
+const formatNumber = value => Number(value).toLocaleString('id-ID');
 
-document.addEventListener('DOMContentLoaded', () => {
+ document.addEventListener('DOMContentLoaded', () => {
     initSummaryStats();
     initCharts();
     initTable(dataKecamatan);
@@ -35,172 +39,128 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollSpy();
 });
 
-// 1. Inisialisasi Ringkasan
 function initSummaryStats() {
-    const totalKecamatan = dataKecamatan.length;
-    const totalMurid = dataKecamatan.reduce((acc, cur) => acc + cur.murid, 0);
-    const avgKepadatan = Math.round(dataKecamatan.reduce((acc, cur) => acc + cur.kepadatan, 0) / totalKecamatan);
-
-    const elKec = document.getElementById('stat-kecamatan');
-    const elMurid = document.getElementById('stat-murid');
-    const elKep = document.getElementById('stat-kepadatan');
-
-    if (elKec) elKec.textContent = totalKecamatan;
-    if (elMurid) elMurid.textContent = totalMurid.toLocaleString('id-ID');
-    if (elKep) elKep.textContent = avgKepadatan.toLocaleString('id-ID');
+    const totalStudents = dataKecamatan.reduce((total, item) => total + item.murid, 0);
+    const values = {
+        'stat-kecamatan': formatNumber(dataKecamatan.length),
+        'stat-murid': formatNumber(totalStudents),
+        'stat-kepadatan': formatNumber(meanDensity),
+        'stat-rata-murid': formatNumber(meanStudents)
+    };
+    Object.entries(values).forEach(([id, value]) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+    });
 }
 
-// 2. Charts (Bar & Doughnut)
 function initCharts() {
-    const barCtx = document.getElementById('barChart');
-    if (barCtx) {
-        new Chart(barCtx.getContext('2d'), {
+    const barCanvas = document.getElementById('barChart');
+    if (barCanvas) {
+        new Chart(barCanvas.getContext('2d'), {
             type: 'bar',
             data: {
-                labels: dataKecamatan.map(d => d.nama),
+                labels: dataKecamatan.map(item => item.nama),
                 datasets: [
-                    {
-                        label: 'Peserta Didik SLTP',
-                        data: dataKecamatan.map(d => d.murid),
-                        backgroundColor: 'rgba(16, 185, 129, 0.85)',
-                        borderColor: '#10b981',
-                        borderWidth: 1,
-                        borderRadius: 6
-                    },
-                    {
-                        label: 'Kepadatan Penduduk (jiwa/km²)',
-                        data: dataKecamatan.map(d => d.kepadatan),
-                        backgroundColor: 'rgba(244, 63, 94, 0.85)',
-                        borderColor: '#f43f5e',
-                        borderWidth: 1,
-                        borderRadius: 6
-                    }
+                    { label: 'Murid SMP', data: dataKecamatan.map(item => item.murid), yAxisID: 'y', backgroundColor: 'rgba(16, 185, 129, 0.78)', borderColor: '#10b981', borderWidth: 1, borderRadius: 5 },
+                    { label: 'Kepadatan (jiwa/km²)', data: dataKecamatan.map(item => item.kepadatan), yAxisID: 'y1', backgroundColor: 'rgba(244, 63, 94, 0.75)', borderColor: '#f43f5e', borderWidth: 1, borderRadius: 5 }
                 ]
             },
             options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'top',
-                        labels: { color: '#e2e8f0', font: { family: 'Plus Jakarta Sans', size: 12, weight: '600' } }
-                    },
-                    tooltip: {
-                        backgroundColor: '#121829',
-                        titleColor: '#ffffff',
-                        bodyColor: '#e2e8f0',
-                        borderColor: 'rgba(255,255,255,0.1)',
-                        borderWidth: 1,
-                        padding: 12
-                    }
-                },
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { labels: { color: '#e2e8f0' } }, tooltip: { callbacks: { label: context => `${context.dataset.label}: ${formatNumber(context.parsed.y)}` } } },
                 scales: {
-                    y: {
-                        ticks: { color: '#94a3b8' },
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
-                    },
-                    x: {
-                        ticks: { color: '#94a3b8', maxRotation: 45, minRotation: 45 },
-                        grid: { display: false }
-                    }
+                    x: { ticks: { color: '#94a3b8', maxRotation: 55, minRotation: 45 }, grid: { display: false } },
+                    y: { type: 'linear', position: 'left', title: { display: true, text: 'Murid SMP', color: '#34d399' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                    y1: { type: 'linear', position: 'right', title: { display: true, text: 'Jiwa/km²', color: '#fb7185' }, ticks: { color: '#94a3b8' }, grid: { drawOnChartArea: false } }
                 }
             }
         });
     }
 
-    const doughnutCtx = document.getElementById('doughnutChart');
-    if (doughnutCtx) {
-        let tinggi = 0, sedang = 0, rendah = 0;
-        dataKecamatan.forEach(d => {
-            if (d.kepadatan > 3000) tinggi++;
-            else if (d.kepadatan >= 1000) sedang++;
-            else rendah++;
-        });
-
-        new Chart(doughnutCtx.getContext('2d'), {
-            type: 'doughnut',
-            data: {
-                labels: ['Tinggi (> 3.000)', 'Sedang (1.000 - 3.000)', 'Rendah (< 1.000)'],
-                datasets: [{
-                    data: [tinggi, sedang, rendah],
-                    backgroundColor: ['#f43f5e', '#f59e0b', '#10b981'],
-                    borderColor: '#121829',
-                    borderWidth: 4
-                }]
-            },
+    const scatterCanvas = document.getElementById('scatterChart');
+    if (scatterCanvas) {
+        const quadrantOrder = ['I', 'II', 'III', 'IV'];
+        const dataSets = quadrantOrder.map(code => ({
+            label: quadrantInfo[code].label,
+            data: dataKecamatan.filter(item => item.kuadran === code).map(item => ({ x: item.kepadatan, y: item.murid, nama: item.nama })),
+            backgroundColor: quadrantInfo[code].color,
+            pointRadius: 6,
+            pointHoverRadius: 8
+        }));
+        dataSets.push(
+            { label: 'Rata-rata kepadatan', data: [{ x: meanDensity, y: 0 }, { x: meanDensity, y: 4000 }], type: 'line', borderColor: '#cbd5e1', borderDash: [7, 5], borderWidth: 1.5, pointRadius: 0, fill: false },
+            { label: 'Rata-rata murid', data: [{ x: 0, y: meanStudents }, { x: 5500, y: meanStudents }], type: 'line', borderColor: '#f8fafc', borderDash: [3, 5], borderWidth: 1.5, pointRadius: 0, fill: false }
+        );
+        new Chart(scatterCanvas.getContext('2d'), {
+            type: 'scatter', data: { datasets: dataSets },
             options: {
-                responsive: true,
-                maintainAspectRatio: false,
+                responsive: true, maintainAspectRatio: false,
                 plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: { color: '#e2e8f0', font: { family: 'Plus Jakarta Sans', size: 11, weight: '500' } }
-                    }
+                    legend: { labels: { color: '#e2e8f0', filter: item => !item.text.startsWith('Rata-rata') } },
+                    tooltip: { callbacks: { title: items => items[0].raw.nama || items[0].dataset.label, label: context => context.raw.nama ? [`Kepadatan: ${formatNumber(context.raw.x)} jiwa/km²`, `Murid SMP: ${formatNumber(context.raw.y)}`] : context.dataset.label } }
+                },
+                scales: {
+                    x: { min: 0, max: 5500, title: { display: true, text: 'Kepadatan Penduduk (jiwa/km²)', color: '#cbd5e1' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                    y: { min: 0, max: 4000, title: { display: true, text: 'Jumlah Murid SMP', color: '#cbd5e1' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } }
                 }
             }
+        });
+    }
+
+    const doughnutCanvas = document.getElementById('doughnutChart');
+    if (doughnutCanvas) {
+        const counts = ['I', 'II', 'III', 'IV'].map(code => dataKecamatan.filter(item => item.kuadran === code).length);
+        new Chart(doughnutCanvas.getContext('2d'), {
+            type: 'doughnut',
+            data: { labels: ['Kuadran I · Tinggi–Tinggi', 'Kuadran II · Tinggi–Rendah', 'Kuadran III · Rendah–Rendah', 'Kuadran IV · Rendah–Tinggi'], datasets: [{ data: counts, backgroundColor: ['#34d399', '#fb7185', '#60a5fa', '#fbbf24'], borderColor: '#121829', borderWidth: 4 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#e2e8f0', padding: 14 } }, tooltip: { callbacks: { label: context => `${context.label}: ${context.parsed} kecamatan (${(context.parsed / dataKecamatan.length * 100).toFixed(2).replace('.', ',')}%)` } } } }
         });
     }
 }
 
-// 3. Render Tabel Data
 function initTable(data) {
     const tbody = document.getElementById('table-body');
     if (!tbody) return;
-
     if (data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 24px; color:#64748b;">Kecamatan tidak ditemukan</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="table-empty">Tidak ada kecamatan yang sesuai dengan filter.</td></tr>';
         return;
     }
-
-    tbody.innerHTML = data.map((d, index) => {
-        const kat = getKategoriKepadatan(d.kepadatan);
-        return `
-            <tr>
-                <td style="color:var(--text-muted); font-weight:600;">${index + 1}</td>
-                <td style="font-weight:700; color:#ffffff;">${d.nama}</td>
-                <td style="color:var(--text-secondary);">${d.zona}</td>
-                <td><strong>${d.kepadatan.toLocaleString('id-ID')}</strong></td>
-                <td><strong>${d.murid.toLocaleString('id-ID')}</strong></td>
-                <td><span class="badge ${kat.class}"><i class="fa-solid ${kat.icon}"></i> ${kat.label}</span></td>
-            </tr>
-        `;
+    tbody.innerHTML = data.map((item, index) => {
+        const quadrant = quadrantInfo[item.kuadran];
+        return `<tr>
+            <td class="table-number">${index + 1}</td>
+            <td class="table-name">${item.nama}</td>
+            <td>${formatNumber(item.kepadatan)}</td>
+            <td>${formatNumber(item.murid)}</td>
+            <td><span class="quadrant-badge ${quadrant.className}">${quadrant.label}</span></td>
+        </tr>`;
     }).join('');
 }
 
-// 4. Pencarian Interaktif
 function initSearchFilter() {
     const searchInput = document.getElementById('tableSearch');
-    if (!searchInput) return;
-
-    searchInput.addEventListener('input', (e) => {
-        const keyword = e.target.value.toLowerCase().trim();
-        const filtered = dataKecamatan.filter(d => 
-            d.nama.toLowerCase().includes(keyword) || 
-            d.zona.toLowerCase().includes(keyword)
-        );
+    const quadrantFilter = document.getElementById('quadrantFilter');
+    if (!searchInput || !quadrantFilter) return;
+    const filterTable = () => {
+        const keyword = searchInput.value.toLocaleLowerCase('id-ID').trim();
+        const selectedQuadrant = quadrantFilter.value;
+        const filtered = dataKecamatan.filter(item => item.nama.toLocaleLowerCase('id-ID').includes(keyword) && (!selectedQuadrant || item.kuadran === selectedQuadrant));
         initTable(filtered);
-    });
+    };
+    searchInput.addEventListener('input', filterTable);
+    quadrantFilter.addEventListener('change', filterTable);
 }
 
-// 5. ScrollSpy untuk Active Nav Link
 function initScrollSpy() {
     const sections = document.querySelectorAll('header[id], section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
-
     window.addEventListener('scroll', () => {
         let current = '';
         sections.forEach(section => {
-            const sectionTop = section.offsetTop - 100;
-            if (window.scrollY >= sectionTop) {
-                current = section.getAttribute('id');
-            }
+            if (window.scrollY >= section.offsetTop - 100) current = section.id;
         });
-
         navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === '#' + current) {
-                link.classList.add('active');
-            }
+            link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
         });
-    });
+    }, { passive: true });
 }

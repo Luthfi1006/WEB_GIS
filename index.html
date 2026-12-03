@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WebGIS Kabupaten Pekalongan | Analisis Spasial Kependudukan & Pendidikan SLTP</title>
+    <title>WebGIS Kabupaten Pekalongan | Analisis Korelasi & Kuadran Kependudukan dan Murid SMP 2024</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <!-- Font Awesome 6 Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -41,10 +41,10 @@
         <header id="beranda" class="hero">
             <div class="hero-pill-badge">
                 <span class="dot"></span>
-                Portal Riset Geospasial — QGIS 2.18 & BPS 2024
+                Penelitian Geospasial — QGIS 2.18.18 & BPS 2024
             </div>
-            <h2 class="hero-title">Analisis Spasial Kepadatan Penduduk dan Jumlah Murid SLTP per Kecamatan di Kabupaten Pekalongan</h2>
-            <p class="hero-subtitle">Platform Sistem Informasi Geografis (SIG) interaktif modern untuk visualisasi disparitas kependudukan dan persebaran peserta didik SLTP di 19 kecamatan Kabupaten Pekalongan, Jawa Tengah.</p>
+            <h2 class="hero-title">Analisis Spasial Pola Persebaran dan Hubungan Kepadatan Penduduk dengan Jumlah Murid SMP di Kabupaten Pekalongan Tahun 2024</h2>
+            <p class="hero-subtitle">Visualisasi tematik Natural Breaks 5 kelas, uji korelasi Pearson & rank Spearman, serta pemetaan analisis kuadran di 19 kecamatan Kabupaten Pekalongan berdasarkan data BPS tahun 2024.</p>
 
             <div class="hero-cta-group">
                 <a href="#peta" class="btn btn-primary"><i class="fa-solid fa-map-location-dot"></i> Eksplorasi Peta Interaktif</a>
@@ -67,23 +67,23 @@
                         <div class="stat-tag">Pendidikan</div>
                     </div>
                     <div class="stat-number" id="stat-murid">31.931</div>
-                    <div class="stat-label">Peserta Didik SLTP (2024)</div>
+                    <div class="stat-label">Murid SMP (24.792 Negeri · 7.139 Swasta)</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-card-header">
                         <div class="stat-icon rose"><i class="fa-solid fa-users"></i></div>
                         <div class="stat-tag">Demografi</div>
                     </div>
-                    <div class="stat-number" id="stat-kepadatan">2.016</div>
+                    <div class="stat-number" id="stat-kepadatan">2.016,95</div>
                     <div class="stat-label">Rata² Kepadatan (jiwa/km²)</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-card-header">
-                        <div class="stat-icon amber"><i class="fa-solid fa-building-columns"></i></div>
-                        <div class="stat-tag">Pusat</div>
+                        <div class="stat-icon amber"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="stat-tag">Rata-rata</div>
                     </div>
-                    <div class="stat-number">Kajen</div>
-                    <div class="stat-label">Ibukota Kabupaten</div>
+                    <div class="stat-number" id="stat-rata-murid">1.680,58</div>
+                    <div class="stat-label">Rata² Murid SMP / Kecamatan</div>
                 </div>
             </div>
         </header>
@@ -107,9 +107,9 @@
                         <div class="card-title-icon"><i class="fa-solid fa-scroll"></i></div>
                         <h4>Latar Belakang</h4>
                     </div>
-                    <div style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.75;">
-                        <p style="margin-bottom: 14px;">Kabupaten Pekalongan dengan 19 kecamatan memiliki karakteristik geografis yang beragam, membentang dari dataran tinggi pegunungan di selatan (Petungkriyono, Lebakbarang) hingga pesisir pantai di utara (Wiradesa, Tirto, Wonokerto). Variasi ini memengaruhi konsentrasi penduduk dan kebutuhan fasilitas pendidikan SLTP.</p>
-                        <p>Melalui pemanfaatan <strong style="color:#ffffff;">QGIS 2.18.18</strong>, proyek ini menyajikan peta perbandingan choropleth dua variabel (kepadatan penduduk dan jumlah murid SLTP) dalam satu antarmuka terpadu untuk memudahkan analisis visual.</p>
+                    <div class="academic-prose">
+                        <p>Kabupaten Pekalongan memiliki 19 kecamatan dengan kontras geografis antara kawasan perbukitan di selatan (Petungkriyono, Lebakbarang, Paninggaran) dan koridor perkotaan serta pesisir utara (Buaran, Wiradesa, Tirto, Kedungwuni). Berdasarkan data BPS Kabupaten Pekalongan tahun 2024, kepadatan penduduk merentang dari 185 hingga 5.095 jiwa/km², sedangkan 31.931 murid SMP (24.792 negeri dan 7.139 swasta) tersebar tidak merata antarwilayah.</p>
+                        <p>Penelitian kuantitatif deskriptif-korelasional ini memadukan pemetaan tematik <strong>QGIS 2.18.18</strong> dengan uji korelasi <strong>Pearson</strong> (<span class="mono">r = 0,4351; p = 0,0626</span>), uji pembanding <strong>rank Spearman</strong> (<span class="mono">ρ = 0,6789; p = 0,0014</span>), dan <strong>analisis kuadran</strong> (<span class="mono">X̄ = 2.016,95; Ȳ = 1.680,58</span>) sebagai skrining awal perencanaan layanan pendidikan, tanpa menyimpulkan hubungan sebab-akibat.</p>
                     </div>
                 </div>
 
@@ -121,19 +121,19 @@
                     <ul class="academic-list">
                         <li class="academic-item">
                             <div class="item-badge-num">1</div>
-                            <div class="item-content"><h5>Pengumpulan Data</h5><p>Shapefile batas kecamatan & statistik BPS 2024.</p></div>
+                            <div class="item-content"><h5>Pengumpulan & Table Join</h5><p>Penggabungan shapefile 19 kecamatan (<span class="mono">WADMKC</span>) dengan data BPS 2024 di QGIS 2.18.18.</p></div>
                         </li>
                         <li class="academic-item">
                             <div class="item-badge-num">2</div>
-                            <div class="item-content"><h5>Penggabungan Atribut</h5><p>Table join antara data spasial dan data tabel BPS via WADMKC.</p></div>
+                            <div class="item-content"><h5>Klasifikasi Natural Breaks (Jenks)</h5><p>Pemetaan tematik kepadatan penduduk dan jumlah murid SMP dalam 5 kelas bertingkat.</p></div>
                         </li>
                         <li class="academic-item">
                             <div class="item-badge-num">3</div>
-                            <div class="item-content"><h5>Klasifikasi Tematik</h5><p>Natural Breaks (Jenks) menjadi 5 kelas interval bertingkat.</p></div>
+                            <div class="item-content"><h5>Uji Korelasi Pearson & Spearman</h5><p>Mengukur arah, kekuatan, dan signifikansi hubungan kedua variabel pada taraf α = 0,05.</p></div>
                         </li>
                         <li class="academic-item">
                             <div class="item-badge-num">4</div>
-                            <div class="item-content"><h5>Ekspor & WebGIS</h5><p>Mengonversi hasil QGIS ke format OpenLayers interaktif.</p></div>
+                            <div class="item-content"><h5>Pemetaan Analisis Kuadran</h5><p>Mengelompokkan kecamatan ke Kuadran I–IV berdasarkan garis rata-rata X̄ dan Ȳ.</p></div>
                         </li>
                     </ul>
                 </div>
@@ -149,14 +149,17 @@
                         <span class="section-category">Visualisasi Spasial</span>
                     </div>
                     <h3 class="section-title"><i class="fa-solid fa-map-location-dot"></i> Peta Tematik Interaktif</h3>
-                    <p class="section-desc">Gunakan panel kontrol di pojok kanan atas peta untuk beralih antara layer Kepadatan Penduduk dan Jumlah Murid SLTP.</p>
+                    <p class="section-desc">Gunakan panel kontrol di pojok kanan atas peta untuk beralih antara layer Kepadatan Penduduk, Jumlah Murid SMP, dan Klasifikasi Kuadran.</p>
                 </div>
             </div>
 
             <div class="map-master-box">
                 <div class="map-control-bar">
-                    <div class="map-status-pill"><span class="indicator-dot"></span> Peta QGIS Aktif — Kabupaten Pekalongan</div>
-                    <div style="font-size: 0.82rem; color: var(--text-muted);"><i class="fa-solid fa-info-circle"></i> Klik pada area kecamatan untuk melihat popup data.</div>
+                    <div class="map-status-pill"><span class="indicator-dot"></span> Peta QGIS Aktif — Kabupaten Pekalongan (2024)</div>
+                    <div class="map-actions">
+                        <span><i class="fa-solid fa-info-circle"></i> Arahkan kursor atau klik wilayah untuk melihat ringkasan data.</span>
+                        <a class="map-fullscreen-link" href="peta_baru/index.html"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Buka peta layar penuh</a>
+                    </div>
                 </div>
                 <div class="map-frame-holder">
                     <iframe src="peta_baru/index.html" title="Peta WebGIS Kabupaten Pekalongan" allow="geolocation; fullscreen" loading="lazy"></iframe>
@@ -164,7 +167,7 @@
                 <div class="map-footer-guide">
                     <i class="fa-solid fa-lightbulb"></i>
                     <div>
-                        <strong>Navigasi Peta:</strong> Klik tombol <strong>👥 Kepadatan Penduduk</strong> atau <strong>🎓 Murid SLTP</strong> di pojok kanan atas peta. Scroll untuk zoom, seret untuk pan, dan klik poligon untuk melihat popup informasi.
+                        <strong>Navigasi Peta:</strong> Pilih layer <strong>Kepadatan Penduduk</strong>, <strong>Jumlah Murid SMP</strong>, atau <strong>Klasifikasi Kuadran</strong> di pojok kanan atas. Legenda otomatis menyesuaikan layer aktif, dan klik poligon menampilkan data inti kecamatan.
                     </div>
                 </div>
             </div>
@@ -178,25 +181,49 @@
                         <span class="section-number">03</span>
                         <span class="section-category">Analisis Data</span>
                     </div>
-                    <h3 class="section-title"><i class="fa-solid fa-chart-pie"></i> Dashboard Statistik Komparatif</h3>
-                    <p class="section-desc">Grafik interaktif komparasi tingkat kepadatan penduduk dengan jumlah peserta didik SLTP per kecamatan.</p>
+                    <h3 class="section-title"><i class="fa-solid fa-chart-pie"></i> Analisis Statistik & Kuadran</h3>
+                    <p class="section-desc">Hubungan kepadatan penduduk dengan jumlah murid SMP tahun 2024, ditinjau melalui korelasi dan klasifikasi kuadran.</p>
                 </div>
             </div>
 
-            <div class="charts-grid">
+            <div class="analysis-summary-grid">
+                <article class="analysis-summary-card">
+                    <span class="analysis-summary-label">Korelasi Pearson</span>
+                    <strong>r = 0,4351</strong>
+                    <span>r² = 18,93% · p = 0,0626 · belum signifikan (α = 0,05)</span>
+                </article>
+                <article class="analysis-summary-card">
+                    <span class="analysis-summary-label">Korelasi Spearman</span>
+                    <strong>ρ = 0,6789</strong>
+                    <span>p = 0,0014 · asosiasi monotonik kuat dan signifikan</span>
+                </article>
+                <article class="analysis-summary-card">
+                    <span class="analysis-summary-label">Garis Kuadran (Rata-rata)</span>
+                    <strong>X̄ 2.016,95 · Ȳ 1.680,58</strong>
+                    <span>19 kecamatan · data tahun 2024</span>
+                </article>
+            </div>
+            <div class="charts-grid analysis-charts-grid">
                 <div class="chart-card">
                     <div class="chart-header">
-                        <h4><i class="fa-solid fa-chart-column"></i> Komparasi Murid vs Kepadatan</h4>
-                        <span>Data 2024</span>
+                        <h4><i class="fa-solid fa-braille"></i> Diagram Pencar Analisis Kuadran</h4>
+                        <span>Pearson r = 0,4351</span>
                     </div>
-                    <div class="chart-canvas-box"><canvas id="barChart"></canvas></div>
+                    <div class="chart-canvas-box"><canvas id="scatterChart"></canvas></div>
                 </div>
                 <div class="chart-card">
                     <div class="chart-header">
-                        <h4><i class="fa-solid fa-chart-pie"></i> Klasifikasi Wilayah</h4>
-                        <span>3 Kategori</span>
+                        <h4><i class="fa-solid fa-chart-pie"></i> Distribusi Kuadran</h4>
+                        <span>4 Kategori</span>
                     </div>
                     <div class="chart-canvas-box"><canvas id="doughnutChart"></canvas></div>
+                </div>
+                <div class="chart-card chart-card-wide">
+                    <div class="chart-header">
+                        <h4><i class="fa-solid fa-chart-column"></i> Kepadatan dan Jumlah Murid per Kecamatan</h4>
+                        <span>Data 2024</span>
+                    </div>
+                    <div class="chart-canvas-box"><canvas id="barChart"></canvas></div>
                 </div>
             </div>
         </section>
@@ -210,18 +237,28 @@
                         <span class="section-category">Dataset Resmi</span>
                     </div>
                     <h3 class="section-title"><i class="fa-solid fa-table-list"></i> Data Tabulasi 19 Kecamatan</h3>
-                    <p class="section-desc">Rekapitulasi lengkap data kependudukan dan jumlah murid SLTP Kabupaten Pekalongan (2024).</p>
+                    <p class="section-desc">Rekapitulasi lengkap data kepadatan penduduk, jumlah murid SMP, dan klasifikasi kuadran di Kabupaten Pekalongan (2024).</p>
                 </div>
             </div>
 
             <div class="table-card">
                 <div class="table-toolbar">
                     <div style="font-size: 0.88rem; color: var(--text-secondary);">
-                        <i class="fa-solid fa-database" style="color:var(--primary-light);"></i> Menampilkan 19 kecamatan
+                        <i class="fa-solid fa-database" style="color:var(--primary-light);"></i> Data BPS Kabupaten Pekalongan 2024
+                    </div>
+                    <div class="table-filter-group">
+                        <label class="visually-hidden" for="quadrantFilter">Filter kategori kuadran</label>
+                        <select id="quadrantFilter">
+                            <option value="">Semua kuadran</option>
+                            <option value="I">Kuadran I · Tinggi–Tinggi</option>
+                            <option value="II">Kuadran II · Tinggi–Rendah</option>
+                            <option value="III">Kuadran III · Rendah–Rendah</option>
+                            <option value="IV">Kuadran IV · Rendah–Tinggi</option>
+                        </select>
                     </div>
                     <div class="search-input-box">
                         <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                        <input type="text" id="tableSearch" placeholder="Cari kecamatan atau zona...">
+                        <input type="search" id="tableSearch" placeholder="Cari nama kecamatan..." aria-label="Cari nama kecamatan">
                     </div>
                 </div>
                 <div class="table-wrapper">
@@ -230,10 +267,9 @@
                             <tr>
                                 <th style="width: 50px;">No</th>
                                 <th>Kecamatan</th>
-                                <th>Zona Wilayah</th>
                                 <th>Kepadatan (jiwa/km²)</th>
-                                <th>Jumlah Siswa SLTP</th>
-                                <th>Status</th>
+                                <th>Jumlah Murid SMP</th>
+                                <th>Kategori Kuadran</th>
                             </tr>
                         </thead>
                         <tbody id="table-body"></tbody>
@@ -263,7 +299,7 @@
                             <div class="dev-badge-status"><i class="fa-solid fa-bolt"></i></div>
                         </div>
                         <h4>Muhamad Luthfi Abdullah</h4>
-                        <p>GIS Developer & Student</p>
+                        <p>Informatika · NPM 24670109</p>
                     </div>
 
                     <div class="dev-info-column">
@@ -273,6 +309,13 @@
                         </p>
 
                         <div class="dev-spec-grid">
+                            <div class="dev-spec-item">
+                                <i class="fa-solid fa-id-card"></i>
+                                <div>
+                                    <span class="dev-spec-label">NPM</span>
+                                    <span class="dev-spec-value">24670109</span>
+                                </div>
+                            </div>
                             <div class="dev-spec-item">
                                 <i class="fa-solid fa-graduation-cap"></i>
                                 <div>
@@ -288,17 +331,10 @@
                                 </div>
                             </div>
                             <div class="dev-spec-item">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <div>
-                                    <span class="dev-spec-label">Daerah Asal</span>
-                                    <span class="dev-spec-value">Desa Sumublor, Kec. Sragi</span>
-                                </div>
-                            </div>
-                            <div class="dev-spec-item">
                                 <i class="fa-solid fa-map-pin"></i>
                                 <div>
                                     <span class="dev-spec-label">Wilayah Penelitian</span>
-                                    <span class="dev-spec-value">Kabupaten Pekalongan</span>
+                                    <span class="dev-spec-value">Kabupaten Pekalongan (2024)</span>
                                 </div>
                             </div>
                         </div>
