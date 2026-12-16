@@ -23,10 +23,12 @@ Hasil analisis bersifat deskriptif-korelasional (*cross-sectional* 2024) sebagai
 
 ## Fitur
 
+- **Abstrak & kata kunci:** Ringkasan penelitian lengkap beserta lima kata kunci (*Analisis Kuadran*, *Kabupaten Pekalongan*, *Kepadatan Penduduk*, *Korelasi Pearson*, *WebGIS*).
+- **Kerangka akademik:** Tujuan penelitian, celah penelitian (*research gap*) dan kebaruan, Persamaan (1) Product Moment Pearson, daftar notasi, serta Tabel 1 rincian data spasial dan nonspasial.
 - **Peta tematik interaktif:** Layer Kepadatan Penduduk, Jumlah Murid SMP (5 kelas *Natural Breaks*), dan Klasifikasi Kuadran dengan basemap Esri World Topographic.
 - **Kontrol peta lengkap:** Popup saat hover maupun diklik (tetap tertambat saat diklik), **Zoom ke layer**, dropdown loncat cepat ke kecamatan, filter kuadran melalui legenda, serta tampilan layar penuh dengan tombol kembali ke dashboard.
 - **Sinkronisasi dashboard ↔ peta:** Klik baris tabel, titik pada diagram pencar, atau chip kecamatan pada kartu kuadran untuk langsung mengarahkan dan menyorot kecamatan di peta.
-- **Visualisasi & narasi penelitian:** Ringkasan statistik deskriptif, diagram alir penelitian terstruktur (HTML/CSS), interpretasi hasil Pearson vs Spearman, rincian 4 kartu kuadran, serta bagian pembahasan wilayah anomali, kesimpulan, batasan, dan daftar referensi.
+- **Visualisasi & narasi penelitian:** Ringkasan statistik deskriptif, diagram alir penelitian terstruktur (HTML/CSS), interpretasi hasil Pearson vs Spearman, tabel rentang kelas *Natural Breaks* 5 kelas, rincian 4 kartu kuadran, pembahasan wilayah anomali (termasuk MAUP dan hukum pertama Tobler), kesimpulan, batasan, ucapan terima kasih, serta **22 referensi**.
 - **Tabel interaktif & ekspor data:** Pencarian nama kecamatan, filter kuadran, serta tombol unduh `data/data_penelitian.csv`.
 - **Responsif & ringkas:** Tata letak adaptif untuk desktop dan mobile, umpan balik klik interaktif, serta informasi pengembang ringkas pada bagian footer.
 

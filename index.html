@@ -96,9 +96,25 @@
                         <span class="section-category">Kajian Akademik</span>
                     </div>
                     <h3 class="section-title"><i class="fa-solid fa-book-open"></i> Pendahuluan & Metodologi</h3>
-                    <p class="section-desc">Latar belakang penelitian spasial, identifikasi permasalahan, sumber data, dan tahapan analisis menggunakan QGIS.</p>
+                    <p class="section-desc">Abstrak, latar belakang penelitian spasial, tujuan, kebaruan, sumber data, dan tahapan analisis menggunakan QGIS.</p>
                 </div>
             </div>
+
+            <article class="abstract-card">
+                <div class="abstract-head">
+                    <span class="abstract-label"><i class="fa-solid fa-align-left" aria-hidden="true"></i> Abstrak</span>
+                    <span class="abstract-meta">SENS XI · Universitas PGRI Semarang · 2024</span>
+                </div>
+                <p class="abstract-text">Penyajian data kependudukan dan pendidikan dalam bentuk tabel statistik kerap menyulitkan identifikasi pola keruangan serta ketimpangan antarwilayah secara cepat. Penelitian ini bertujuan memetakan persebaran spasial kepadatan penduduk dan jumlah murid Sekolah Menengah Pertama (SMP), mengukur kekuatan hubungan linear kedua variabel, serta mengelompokkan 19 kecamatan di Kabupaten Pekalongan pada tahun 2024. Pendekatan yang digunakan adalah kuantitatif deskriptif-korelasional berbasis Sistem Informasi Geografis (SIG) dan Web Geographic Information System (WebGIS). Data spasial batas administrasi kecamatan digabungkan dengan data sekunder Badan Pusat Statistik (BPS) Kabupaten Pekalongan tahun 2024 menggunakan perangkat lunak Quantum Geographic Information System (QGIS) versi 2.18.18 serta divisualisasikan pada aplikasi WebGIS interaktif. Pemetaan tematik menerapkan klasifikasi Natural Breaks sebanyak lima kelas, sedangkan pengujian statistik menggunakan korelasi Product Moment Pearson pada taraf signifikansi 5 persen, uji ketahanan rank Spearman, serta analisis kuadran berbasis nilai rata-rata kepadatan penduduk (2.016,95 jiwa per kilometer persegi) dan jumlah murid (1.680,58 murid). Hasil menunjukkan total 31.931 murid SMP (24.792 negeri dan 7.139 swasta) tersebar tidak merata dengan korelasi Pearson sebesar 0,4351 (koefisien determinasi 18,93 persen; signifikansi 0,0626), menandakan hubungan searah kategori sedang namun belum signifikan secara linear, sementara rank Spearman signifikan pada 0,6789 (0,0014). Analisis kuadran mengelompokkan wilayah menjadi Kuadran I (5 kecamatan), Kuadran II (3 kecamatan), Kuadran III (8 kecamatan), dan Kuadran IV (3 kecamatan). Enam wilayah anomali pada Kuadran II (Buaran, Tirto, Karangdadap) dan Kuadran IV (Kajen, Kesesi, Bojong) menjelaskan lemahnya linearitas global. Temuan ini berperan sebagai skrining awal perencanaan pendidikan tanpa klaim sebab-akibat.</p>
+                <div class="keyword-row">
+                    <span class="keyword-label">Kata Kunci</span>
+                    <span class="keyword-chip">Analisis Kuadran</span>
+                    <span class="keyword-chip">Kabupaten Pekalongan</span>
+                    <span class="keyword-chip">Kepadatan Penduduk</span>
+                    <span class="keyword-chip">Korelasi Pearson</span>
+                    <span class="keyword-chip">WebGIS</span>
+                </div>
+            </article>
 
             <div class="grid-2">
                 <div class="card">
@@ -135,6 +151,105 @@
                             <div class="item-content"><h5>Pemetaan Analisis Kuadran</h5><p>Mengelompokkan kecamatan ke Kuadran I–IV berdasarkan garis rata-rata X̄ dan Ȳ.</p></div>
                         </li>
                     </ul>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title-box">
+                        <div class="card-title-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h4>Tujuan Penelitian</h4>
+                    </div>
+                    <ol class="objective-list">
+                        <li>Memetakan dan memvisualisasikan pola persebaran spasial kepadatan penduduk serta jumlah murid SMP pada 19 kecamatan tahun 2024 menggunakan klasifikasi <strong>Natural Breaks</strong> melalui aplikasi WebGIS interaktif.</li>
+                        <li>Mengukur arah, kekuatan, dan signifikansi hubungan kedua variabel menggunakan uji korelasi <strong>Product Moment Pearson</strong> yang dilengkapi uji ketahanan <strong>rank Spearman</strong>.</li>
+                        <li>Mengelompokkan seluruh kecamatan ke dalam empat kategori kuadran berdasarkan nilai rata-rata guna mengidentifikasi wilayah berpola selaras (Kuadran I dan III) serta wilayah anomali (Kuadran II dan IV).</li>
+                        <li>Menyediakan informasi spasial berbasis WebGIS sebagai instrumen <strong>skrining awal</strong> (<em>early screening</em>) yang objektif bagi pemangku kepentingan.</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title-box">
+                        <div class="card-title-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                        <h4>Celah Penelitian &amp; Kebaruan</h4>
+                    </div>
+                    <div class="academic-prose">
+                        <p>Kajian terdahulu telah menunjukkan efektivitas pemetaan tematik maupun uji korelasi secara terpisah, namun sebagian besar masih menyajikan peta statis per variabel tanpa mengelompokkan posisi relatif tiap kecamatan terhadap ambang batas rata-rata, serta belum mengintegrasikannya ke dalam antarmuka WebGIS interaktif.</p>
+                        <p><em>Research gap</em> tersebut menjadi dasar <strong>kebaruan (novelty)</strong> penelitian ini, yaitu integrasi tiga pendekatan dalam satu kerangka kerja: (1) pemetaan tematik Natural Breaks melalui WebGIS interaktif; (2) pengujian korelasi ganda Pearson dan rank Spearman untuk menjaga ketahanan analisis terhadap wilayah pencilan; serta (3) klasifikasi empat kuadran berbasis nilai rata-rata untuk memetakan wilayah selaras dan wilayah anomali secara objektif.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card tech-analysis-card">
+                <div class="card-title-box">
+                    <div class="card-title-icon"><i class="fa-solid fa-square-root-variable"></i></div>
+                    <h4>Persamaan Matematika &amp; Teknik Analisis</h4>
+                </div>
+                <div class="academic-prose">
+                    <p>Hubungan linear antara kepadatan penduduk (<span class="mono">X</span>) dan jumlah murid SMP (<span class="mono">Y</span>) pada <span class="mono">n = 19</span> kecamatan dihitung menggunakan koefisien korelasi Product Moment Pearson sesuai Persamaan (1). Signifikansi linear diuji pada taraf <span class="mono">α = 0,05</span> (signifikan jika <span class="mono">p-value &lt; 0,05</span>), dilengkapi koefisien determinasi (<span class="mono">r²</span>) dan uji ketahanan korelasi rank Spearman (<span class="mono">ρ</span>) untuk mengantisipasi kemencengan distribusi maupun pencilan yang memengaruhi koefisien Pearson.</p>
+                </div>
+
+                <div class="formula-block">
+                    <div class="formula" role="math" aria-label="r sama dengan n dikali sigma XY dikurangi sigma X dikali sigma Y, dibagi akar dari buka kurung n sigma X kuadrat dikurangi sigma X kuadrat tutup kurung, buka kurung n sigma Y kuadrat dikurangi sigma Y kuadrat tutup kurung">
+                        <i>r</i>
+                        <span>=</span>
+                        <span class="formula-fraction">
+                            <span class="formula-num"><i>n</i>Σ<i>XY</i> − (Σ<i>X</i>)(Σ<i>Y</i>)</span>
+                            <span class="formula-den">√ [<i>n</i>Σ<i>X</i>² − (Σ<i>X</i>)²] [<i>n</i>Σ<i>Y</i>² − (Σ<i>Y</i>)²]</span>
+                        </span>
+                    </div>
+                    <div class="formula-caption">Persamaan (1). Koefisien Korelasi Product Moment Pearson</div>
+                </div>
+
+                <div class="topic-grid">
+                    <div class="topic-block">
+                        <h5><i class="fa-solid fa-tags" aria-hidden="true"></i> Daftar Notasi</h5>
+                        <div class="mini-table-wrap">
+                            <table>
+                                <thead>
+                                    <tr><th style="width: 96px;">Notasi</th><th>Keterangan</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="notation-symbol">n</td><td>Jumlah unit analisis (kecamatan)</td></tr>
+                                    <tr><td class="notation-symbol">X, X̄</td><td>Kepadatan penduduk dan rata-ratanya, jiwa/km²</td></tr>
+                                    <tr><td class="notation-symbol">Y, Ȳ</td><td>Jumlah murid SMP dan rata-ratanya, jiwa</td></tr>
+                                    <tr><td class="notation-symbol">r, r²</td><td>Koefisien korelasi Pearson dan koefisien determinasi</td></tr>
+                                    <tr><td class="notation-symbol">ρ, α</td><td>Koefisien korelasi rank Spearman dan taraf signifikansi</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="topic-block">
+                        <h5><i class="fa-solid fa-database" aria-hidden="true"></i> Tabel 1. Rincian Data Spasial dan Nonspasial</h5>
+                        <div class="mini-table-wrap">
+                            <table>
+                                <thead>
+                                    <tr><th>Jenis Data</th><th>Variabel / Bentuk</th><th>Sumber</th><th>Keterangan</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Spasial</td>
+                                        <td>Peta vektor batas kecamatan (<span class="mono">.shp</span>)</td>
+                                        <td>Basis Data Geospasial</td>
+                                        <td>19 poligon kecamatan, field kunci <span class="mono">WADMKC</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nonspasial</td>
+                                        <td>Kepadatan Penduduk (<span class="mono">Kepadatan</span>)</td>
+                                        <td>BPS Kab. Pekalongan [3, 4]</td>
+                                        <td>Data 2024, satuan jiwa/km² (X̄ = 2.016,95)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nonspasial</td>
+                                        <td>Jumlah Murid SMP (<span class="mono">Murid_Baru</span>)</td>
+                                        <td>BPS Kab. Pekalongan [3, 5]</td>
+                                        <td>Data 2024, SMP negeri (24.792) &amp; swasta (7.139), total 31.931 murid</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -366,6 +481,86 @@
                     </div>
                 </article>
             </div>
+
+            <div class="class-break-grid" aria-label="Rentang kelas klasifikasi Natural Breaks lima kelas">
+                <article class="class-break-card">
+                    <h4><i class="fa-solid fa-users" aria-hidden="true"></i> Kepadatan Penduduk — 5 Kelas Natural Breaks</h4>
+                    <div class="class-break-row">
+                        <span class="class-swatch" style="background: #0d0887;"></span>
+                        <div class="class-break-info">
+                            <strong>Sangat Rendah <span class="class-break-range">185 – 614 jiwa/km²</span></strong>
+                            <span class="class-break-members">5 kecamatan selatan: Petungkriyono, Lebakbarang, Paninggaran, Talun, Kandangserang</span>
+                        </div>
+                    </div>
+                    <div class="class-break-row">
+                        <span class="class-swatch" style="background: #7e03a8;"></span>
+                        <div class="class-break-info">
+                            <strong>Rendah <span class="class-break-range">615 – 1.106 jiwa/km²</span></strong>
+                            <span class="class-break-members">Doro, Karanganyar, Kajen, Kesesi</span>
+                        </div>
+                    </div>
+                    <div class="class-break-row">
+                        <span class="class-swatch" style="background: #cb4778;"></span>
+                        <div class="class-break-info">
+                            <strong>Sedang <span class="class-break-range">1.107 – 2.119 jiwa/km²</span></strong>
+                            <span class="class-break-members">Siwalan, Bojong, Sragi, Karangdadap</span>
+                        </div>
+                    </div>
+                    <div class="class-break-row">
+                        <span class="class-swatch" style="background: #f89541;"></span>
+                        <div class="class-break-info">
+                            <strong>Tinggi <span class="class-break-range">2.120 – 2.937 jiwa/km²</span></strong>
+                            <span class="class-break-members">Wonopringgo, Wonokerto</span>
+                        </div>
+                    </div>
+                    <div class="class-break-row">
+                        <span class="class-swatch" style="background: #f0f921;"></span>
+                        <div class="class-break-info">
+                            <strong>Sangat Tinggi <span class="class-break-range">2.938 – 5.095 jiwa/km²</span></strong>
+                            <span class="class-break-members">Koridor perkotaan utara: Tirto, Kedungwuni, Wiradesa, Buaran</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="class-break-card">
+                    <h4><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Jumlah Murid SMP — 5 Kelas Natural Breaks</h4>
+                    <div class="class-break-row">
+                        <span class="class-swatch" style="background: #edf8fb;"></span>
+                        <div class="class-break-info">
+                            <strong>Sangat Rendah <span class="class-break-range">381 – 483 murid</span></strong>
+                            <span class="class-break-members">Petungkriyono, Lebakbarang, Talun</span>
+                        </div>
+                    </div>
+                    <div class="class-break-row">
+                        <span class="class-swatch" style="background: #b3cde3;"></span>
+                        <div class="class-break-info">
+                            <strong>Rendah <span class="class-break-range">484 – 1.516 murid</span></strong>
+                            <span class="class-break-members">8 kecamatan, termasuk Buaran, Karangdadap, dan Tirto</span>
+                        </div>
+                    </div>
+                    <div class="class-break-row">
+                        <span class="class-swatch" style="background: #8c96c6;"></span>
+                        <div class="class-break-info">
+                            <strong>Sedang <span class="class-break-range">1.517 – 2.052 murid</span></strong>
+                            <span class="class-break-members">Wonokerto, Wiradesa, Kesesi</span>
+                        </div>
+                    </div>
+                    <div class="class-break-row">
+                        <span class="class-swatch" style="background: #8856a7;"></span>
+                        <div class="class-break-info">
+                            <strong>Tinggi <span class="class-break-range">2.053 – 3.020 murid</span></strong>
+                            <span class="class-break-members">Bojong, Wonopringgo, Sragi</span>
+                        </div>
+                    </div>
+                    <div class="class-break-row">
+                        <span class="class-swatch" style="background: #810f7c;"></span>
+                        <div class="class-break-info">
+                            <strong>Sangat Tinggi <span class="class-break-range">3.021 – 3.535 murid</span></strong>
+                            <span class="class-break-members">Dua pusat konsentrasi peserta didik: Kajen (3.152) dan Kedungwuni (3.535)</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <!-- ===== DATA TABEL ===== -->
@@ -444,8 +639,8 @@
                         <h4>Pembahasan Wilayah Anomali</h4>
                     </div>
                     <div class="academic-prose">
-                        <p>Pada <strong>Kuadran II</strong>, <strong>Buaran</strong> memiliki kepadatan tertinggi (5.095 jiwa/km²) tetapi hanya mencatat 1.169 murid SMP, diikuti <strong>Tirto</strong> (4.504 jiwa/km²; 1.516 murid) dan <strong>Karangdadap</strong> (2.119 jiwa/km²; 1.427 murid). Kondisi ini tidak otomatis menandakan kekurangan sekolah, melainkan berpotensi dipengaruhi pilihan masyarakat terhadap MTs/pesantren di luar tabel Kemendikbudristek serta mobilitas pelajar ke Kota Pekalongan.</p>
-                        <p>Sebaliknya, pada <strong>Kuadran IV</strong>, <strong>Kajen</strong> berkepadatan di bawah rata-rata (1.056 jiwa/km²) namun menampung murid terbanyak kedua (3.152 murid), bersama <strong>Bojong</strong> (2.572 murid) dan <strong>Kesesi</strong> (2.052 murid), yang mencerminkan luas wilayah administratif besar dan peran Kajen sebagai ibu kota penarik siswa lintas kecamatan.</p>
+                        <p>Pada <strong>Kuadran II</strong>, <strong>Buaran</strong> memiliki kepadatan tertinggi (5.095 jiwa/km²) tetapi hanya mencatat 1.169 murid SMP, diikuti <strong>Tirto</strong> (4.504 jiwa/km²; 1.516 murid) dan <strong>Karangdadap</strong> (2.119 jiwa/km²; 1.427 murid). Kondisi ini tidak otomatis menandakan kekurangan sekolah, melainkan berpotensi dipengaruhi pilihan masyarakat terhadap MTs/pesantren di luar tabel Kemendikbudristek serta mobilitas pelajar ke Kota Pekalongan—sejalan dengan hukum pertama geografi Tobler bahwa unit wilayah yang berdekatan cenderung berinteraksi lebih kuat [20].</p>
+                        <p>Sebaliknya, pada <strong>Kuadran IV</strong>, <strong>Kajen</strong> berkepadatan di bawah rata-rata (1.056 jiwa/km²) namun menampung murid terbanyak kedua (3.152 murid), bersama <strong>Bojong</strong> (2.572 murid) dan <strong>Kesesi</strong> (2.052 murid). Pola ini mencerminkan efek pembagi luas poligon administratif pada indikator berbasis rasio luas (<em>Modifiable Areal Unit Problem</em>/MAUP) [21] serta peran Kajen sebagai ibu kota kabupaten dan pusat layanan pendidikan penarik siswa lintas kecamatan [10, 22].</p>
                     </div>
                 </article>
 
@@ -472,25 +667,48 @@
                 </article>
             </div>
 
+            <div class="acknowledgement-strip">
+                <i class="fa-solid fa-handshake-angle" aria-hidden="true"></i>
+                <div>
+                    <strong>Ucapan Terima Kasih</strong>
+                    <p>Penulis menyampaikan terima kasih kepada Program Studi Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang atas dukungan akademik dalam pelaksanaan penelitian ini, serta Badan Pusat Statistik Kabupaten Pekalongan atas penyediaan data publikasi statistik kewilayahan tahun 2024.</p>
+                </div>
+            </div>
+
             <details class="article-meta-details">
                 <summary>
-                    <span><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i> Informasi Artikel Ilmiah &amp; Daftar Referensi (9 Sumber)</span>
+                    <span><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i> Informasi Artikel Ilmiah &amp; Daftar Referensi (22 Sumber)</span>
                     <span class="meta-toggle-hint">Klik untuk membuka</span>
                 </summary>
                 <div class="article-meta-body">
                     <div class="article-citation-box">
-                        <strong>Penulis:</strong> Muhamad Luthfi Abdullah &amp; Bambang Agus Herlambang, S.Kom., M.Kom. — Program Studi Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang (Jl. Sidodadi Timur 24, Semarang · <span class="mono">bambangagusherlambang@upgris.ac.id</span>).
+                        <strong>Judul:</strong> Analisis Spasial Pola Persebaran dan Hubungan Kepadatan Penduduk dengan Jumlah Murid SMP Menggunakan Analisis Korelasi dan Kuadran di Kabupaten Pekalongan.<br>
+                        <strong>Penulis:</strong> Muhamad Luthfi Abdullah¹, Bambang Agus Herlambang², Ahmad Khoirul Anam³ — Program Studi Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang (Gedung Pusat Lantai 3, Kampus 1 Jl. Sidodadi Timur 24, Semarang).<br>
+                        <strong>Korespondensi:</strong> <span class="mono">luthfiabdullahmuhamad@gmail.com</span>
                     </div>
                     <ol class="reference-list">
                         <li>Burrough PA, McDonnell RA. (1998). <em>Principles of Geographical Information Systems</em>. Oxford: Oxford University Press.</li>
+                        <li>Longley PA, Goodchild MF, Maguire DJ, Rhind DW. (2015). <em>Geographic Information Science and Systems</em> (4th ed.). Hoboken: John Wiley &amp; Sons.</li>
                         <li>Badan Pusat Statistik Kabupaten Pekalongan. (2025). <em>Kabupaten Pekalongan Dalam Angka 2025</em>. Kajen: BPS Kabupaten Pekalongan.</li>
-                        <li>Badan Pusat Statistik Kabupaten Pekalongan. (2025). <em>Kepadatan Penduduk Menurut Kecamatan di Kabupaten Pekalongan</em>. Kajen: Tabel Statistik BPS Kabupaten Pekalongan.</li>
+                        <li>Badan Pusat Statistik Kabupaten Pekalongan. (2025). <em>Kepadatan Penduduk Menurut Kecamatan di Kabupaten Pekalongan</em>. Kajen: BPS Kabupaten Pekalongan.</li>
                         <li>Badan Pusat Statistik Kabupaten Pekalongan. (2025). <em>Jumlah Satuan Pendidikan, Kepala Sekolah dan Guru, serta Peserta Didik Sekolah Menengah Pertama (SMP) Menurut Kecamatan di Kabupaten Pekalongan</em>. Kajen: BPS Kabupaten Pekalongan.</li>
+                        <li>Badan Pusat Statistik Kabupaten Pekalongan. (2025). <em>Jumlah Satuan Pendidikan, Kepala Sekolah dan Guru, serta Peserta Didik Madrasah Tsanawiyah (MTs) Menurut Kecamatan di Kabupaten Pekalongan</em>. Kajen: BPS Kabupaten Pekalongan.</li>
+                        <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2023). <em>Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 47 Tahun 2023 tentang Standar Pengelolaan pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah</em>. Jakarta: Kemendikbudristek.</li>
+                        <li>Anselin L. (1995). Local Indicators of Spatial Association—LISA. <em>Geographical Analysis</em>, 27(2): 93–115.</li>
+                        <li>Fotheringham AS, Brunsdon C, Charlton M. (2000). <em>Quantitative Geography: Perspectives on Spatial Data Analysis</em>. London: SAGE Publications.</li>
                         <li>Sukarna, Awi, Sutamrin. (2020). Analisis Spasial Sebaran Penyakit Menular Kota Makassar Tahun 2018. <em>BAREKENG: Jurnal Ilmu Matematika dan Terapan</em>.</li>
                         <li>QGIS Development Team. (2018). <em>QGIS Geographic Information System (Version 2.18.18)</em>. Open Source Geospatial Foundation Project.</li>
+                        <li>Prahasta E. (2014). <em>Sistem Informasi Geografis: Konsep-Konsep Dasar (Perspektif Geodesi &amp; Geomatika)</em>. Bandung: Informatika.</li>
                         <li>Jenks GF. (1967). The Data Model Concept in Statistical Mapping. <em>International Yearbook of Cartography</em>, 7: 186–190.</li>
+                        <li>Slocum TA, McMaster RB, Kessler FC, Howard HH. (2009). <em>Thematic Cartography and Geovisualization</em> (3rd ed.). Upper Saddle River: Pearson Prentice Hall.</li>
+                        <li>Brewer CA, Pickle L. (2002). Evaluation of Methods for Classifying Epidemiological Data on Choropleth Maps in Series. <em>Annals of the Association of American Geographers</em>, 92(4): 662–681.</li>
                         <li>Walpole RE, Myers RH, Myers SL, Ye K. (2012). <em>Probability &amp; Statistics for Engineers &amp; Scientists</em> (9th ed.). Boston: Pearson Education.</li>
                         <li>Sugiyono. (2019). <em>Metode Penelitian Kuantitatif, Kualitatif, dan R&amp;D</em>. Bandung: Alfabeta.</li>
+                        <li>Spearman C. (1904). The Proof and Measurement of Association between Two Things. <em>The American Journal of Psychology</em>, 15(1): 72–101.</li>
+                        <li>Schober P, Boer C, Schwarte LA. (2018). Correlation Coefficients: Appropriate Use and Interpretation. <em>Anesthesia &amp; Analgesia</em>, 126(5): 1763–1768.</li>
+                        <li>Tobler WR. (1970). A Computer Movie Simulating Urban Growth in the Detroit Region. <em>Economic Geography</em>, 46(sup1): 234–240.</li>
+                        <li>Openshaw S. (1984). <em>The Modifiable Areal Unit Problem</em>. Norwich: Geo Books.</li>
+                        <li>O'Sullivan D, Unwin DJ. (2010). <em>Geographic Information Analysis</em> (2nd ed.). Hoboken: John Wiley &amp; Sons.</li>
                     </ol>
                 </div>
             </details>
